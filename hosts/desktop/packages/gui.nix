@@ -5,5 +5,14 @@
     prusa-slicer # 3D printer G-code generator
     transmission_4-gtk # BitTorrent client (GTK/GNOME)
     bobby
+    photocraft
+    figcraft
+    deckcraft
+    wordcraft
+    gridcraft
+    solidcraft
+    zapfast
+    # orbit
+    # quill
   ];
 }

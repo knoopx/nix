@@ -1,16 +1,16 @@
 final: prev: {
   http-nu = prev.rustPlatform.buildRustPackage rec {
     pname = "http-nu";
-    version = "0.17.2";
+    version = "0.18.1";
 
     src = prev.fetchFromGitHub {
       owner = "cablehead";
       repo = "http-nu";
       tag = "v${version}";
-      hash = "sha256-6lwc0cMTdBOY5tpBfM4RDczXFbkDppNNftQ5snPrJZA=";
+      hash = "sha256-Wc7Y9ILX0bWacqR5hOjgSmGocYNgotKOP4q+AbrhKFM=";
     };
 
-    cargoHash = "sha256-RkwvHB6IanfAoQVdeDqdRR+mvClj7KZufpy+kXGN/yE=";
+    cargoHash = "sha256-2v4bEYstJ4Y62g9cQNiJbmgt3dVZJNplDDIWRuvkn/g=";
 
     doCheck = false;
 

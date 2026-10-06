@@ -1,12 +1,12 @@
 {pkgs}: let
   pname = "kuva";
-  version = "0.5.0";
+  version = "0.6.0";
 
   src = pkgs.fetchFromGitHub {
     owner = "Psy-Fer";
     repo = "kuva";
     rev = "v${version}";
-    sha256 = "sha256-YxkSmZyIugC0pinxVwaZD+saPSO4e9kp/Eyz1Zeu1zY=";
+    sha256 = "sha256-RNi+wNIvFB+4jL0F2fZ1PKMnOYT4uxIR5rDOLBmlvGw=";
   };
 in
   pkgs.rustPlatform.buildRustPackage {

@@ -1,0 +1,86 @@
+{ pkgs }:
+let
+  pname = "gridcraft";
+  version = "0.12.1";
+  # NVIDIA Vulkan ICD (share/vulkan/icd.d/nvidia_icd.json + lib/libGLX_nvidia.so.0).
+  # In current nixpkgs the driver lives under linuxPackages, and its src is
+  # gated on acceptLicense (the repo config only sets allowUnfree).
+  nvidiaX11 = pkgs.linuxPackages.nvidia_x11_latest.override { acceptLicense = true; };
+
+  # Runtime dlopen libraries: winit opens windows through the Wayland/X11
+  # client libs, wgpu renders through the EGL/Vulkan loaders, and rfd's file
+  # dialogs reach xdg-desktop-portal via libdbus-1 — none of which a plain
+  # invocation under Nix finds, so the wrapper must export them.
+  runtimeLibs = [
+    pkgs.wayland
+    pkgs.libxkbcommon
+    pkgs.libglvnd
+    pkgs.vulkan-loader
+    nvidiaX11
+    pkgs.dbus
+    pkgs.libx11
+    pkgs.libxcursor
+    pkgs.libxi
+    pkgs.libxrandr
+    pkgs.libxrender
+    pkgs.libxext
+    pkgs.libxcb
+  ];
+in
+pkgs.rustPlatform.buildRustPackage (finalAttrs: {
+  inherit pname version;
+
+  src = pkgs.fetchFromGitHub {
+    owner = "storytold";
+    repo = "gridcraft";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-NVtXuSOBTe8wpa/l/DwH8nn7JFR7dgC3G9Wfl6jixcc=";
+  };
+
+  cargoHash = "sha256-ErwPpeYf6SzvdEk2yOHVGZ0WuSQfRcCvGp1yffw+6PQ=";
+
+  # Build only the native apps; skip xtask.
+  cargoBuildFlags = [
+    "-p"
+    "gridcraft"
+    "-p"
+    "gridcraft-cli"
+  ];
+
+  doCheck = false;
+
+  nativeBuildInputs = [ pkgs.makeWrapper ];
+
+  postInstall = ''
+    install -Dm644 packaging/linux/ai.storyteller.gridcraft.desktop \
+      $out/share/applications/ai.storyteller.gridcraft.desktop
+    # The upstream entry launches by bare name; point it at the wrapped binary.
+    # TryExec must go first: "Exec=gridcraft" is a substring of
+    # "TryExec=gridcraft", so replacing Exec first would rewrite the TryExec
+    # line and the --replace-fail check below would no longer match.
+    substituteInPlace $out/share/applications/ai.storyteller.gridcraft.desktop \
+      --replace-fail "TryExec=gridcraft" "TryExec=$out/bin/gridcraft" \
+      --replace-fail "Exec=gridcraft" "Exec=$out/bin/gridcraft"
+    for size in 16 24 32 48 64 128 256 512; do
+      install -Dm644 \
+        assets/app-icon/hicolor/$size\x$size/apps/ai.storyteller.gridcraft.png \
+        $out/share/icons/hicolor/$size\x$size/apps/ai.storyteller.gridcraft.png
+    done
+    wrapProgram $out/bin/gridcraft \
+      --set VK_ICD_FILENAMES "${nvidiaX11}/share/vulkan/icd.d/nvidia_icd.json" \
+      --suffix LD_LIBRARY_PATH : "${pkgs.lib.makeLibraryPath runtimeLibs}"
+  '';
+
+  meta = {
+    description = "Open-source, clean-room spreadsheet (Excel-style) in pure Rust (part of ArtCraft)";
+    homepage = "https://github.com/storytold/gridcraft";
+    changelog = "https://github.com/storytold/gridcraft/releases/tag/v${finalAttrs.version}";
+    license = with pkgs.lib.licenses; [
+      mit
+      asl20
+    ];
+    mainProgram = "gridcraft";
+    maintainers = [ ];
+    platforms = pkgs.lib.platforms.unix;
+  };
+})

@@ -3,7 +3,7 @@ let
   piPatch = final.fetchurl {
     url = "https://github.com/earendil-works/pi/compare/main...knoopx:pi-coding-agent:main.patch";
     name = "pi-coding-agent-patch";
-    sha256 = "sha256-YIzeIfXg0P1p6n1LVoqU6Y82SaQkSO/J6G3ws6nMPao=";
+    sha256 = "sha256-HsHkS3EBHVMatiQBOoS4Owy97rMl+gBAA0wjO68MELA=";
   };
 in
 {
@@ -46,7 +46,7 @@ in
       '';
     in
     {
-      patches = (old.patches or [ ]) ++ [ piPatch ];
+      # patches = (old.patches or [ ]) ++ [ piPatch ];
       nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ final.bun ];
       postInstall = (old.postInstall or "") + aotPhase;
     });

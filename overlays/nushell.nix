@@ -1,5 +1,5 @@
 final: prev:
-# Pin nushell to 0.116.0 (https://www.nushell.sh/blog/2026-09-26-nushell_v0_116_0.html).
+# Pin nushell to 0.116.1 (https://www.nushell.sh/blog/2026-09-26-nushell_v0_116_0.html).
 #
 # buildRustPackage computes the cargo vendor (cargoDeps) eagerly from the
 # `cargoHash` it is called with, so a plain `overrideAttrs` on prev.nushell
@@ -10,16 +10,16 @@ final: prev:
 {
   nushell = (prev.rustPlatform.buildRustPackage) (finalAttrs: {
     pname = "nushell";
-    version = "0.116.0";
+    version = "0.116.1";
 
     src = prev.fetchFromGitHub {
       owner = "nushell";
       repo = "nushell";
       tag = finalAttrs.version;
-      hash = "sha256-xSV4v7VJ3vd39a4hAywjo7hXtwrB598DtMOsYWqfIFA=";
+      hash = "sha256-b62ICCP7Li88obcju4xBNVw7D+6TtRURrOUvzqcjHis=";
     };
 
-    cargoHash = "sha256-SL+ARL+fFFy8R3IW6IYPcbS+mAXb+Mzp4v3y5uv7wAI=";
+    cargoHash = "sha256-+81FRwTlR5NSJuoaH7KCK6Qy1DiU5/JKNqfaAhZmMes=";
 
     nativeBuildInputs = [
       prev.pkg-config

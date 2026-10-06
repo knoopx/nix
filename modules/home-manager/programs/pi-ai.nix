@@ -159,6 +159,21 @@ with lib; let
     ".theme = ${builtins.toJSON "nix-defaults"}"
   ];
 
+  # MCP servers come from nixos/defaults/mcp.nix (defaults.mcp.servers);
+  # shape them into mcp.json entries, dropping unset fields so the file stays
+  # clean (stdio servers: command + args; remote servers: url).
+  mcpServersJson = mapAttrs (_: server:
+    (optionalAttrs (server.command != null) {
+      inherit (server) command args;
+    })
+    // optionalAttrs (server.url != null) {
+      inherit (server) url;
+    }
+    // optionalAttrs (server.description != "") {
+      inherit (server) description;
+    }
+  ) nixosConfig.defaults.mcp.servers;
+
 in
 {
   home.file = {
@@ -173,6 +188,7 @@ in
         };
       };
     };
+    ".pi/agent/mcp.json".text = builtins.toJSON { mcpServers = mcpServersJson; };
   };
 
   # Seed settings.json on fresh hosts, then merge the managed model-management
