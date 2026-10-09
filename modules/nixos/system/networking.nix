@@ -7,7 +7,7 @@
     firewall = {
       enable = true;
       allowedTCPPorts = [ 22 80 ];
-      trustedInterfaces = [ "eth0" ];
+      trustedInterfaces = [ "enp5s0" ];
     };
   };
 }
