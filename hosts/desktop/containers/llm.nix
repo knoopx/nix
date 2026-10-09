@@ -76,22 +76,27 @@ in
       "--port"
       "5090"
 
-      "--webui"
       "--max-concurrency"
       (toString (foldl' (acc: m: max acc (m.maxConcurrency or 1)) 1 ninferModels))
 
-      # "--host-cache-mib"
-      # "--host-kv-mib"
-      # "32768"
-      "--media-live-mib"
-      "2048"
-      "--max-pending-requests"
-      "2"
+
+      "--host-context-mib"
+      "32768"
+
+      "--device-state-slots"
+      "8"
+
+      # "--media-live-mib"
+      # "8192"
+
+      # "--max-pending-requests"
+      # "2"
+
       "--pending-timeout-ms"
       "300000"
 
-      # Opt-in permissive browser CORS headers (Access-Control-Allow-Origin: *).
-      "--cors"
+      # "--webui"
+      # "--cors"
     ];
 
     ports = [

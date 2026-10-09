@@ -38,10 +38,7 @@ with lib; let
 
       prefillChunk = mkOption {
         type = types.int;
-        default = 4096;
-        # default = 2048;
-        # default = 1024;
-        # default = 512;
+        default = 1024 * 4;
         description = "Text-prefill chunk size in tokens";
       };
 
@@ -74,7 +71,8 @@ with lib; let
         type = types.int;
         default = 262144; # C2
         # default = 224531; # C3
-        # default = 164,463; # C4
+        # default = 164463; # C4
+        # default = 128000; # C4
         description = "Context window size";
       };
 
@@ -253,62 +251,31 @@ in
     defaults.models.localBaseUrl = "https://llm.knoopx.net/v1";
 
     defaults.models.cloud = [
-      "nvidia/nemotron-3-ultra-550b-a55b:free"
-      "minimax/minimax-m3:free"
-      "deepseek/deepseek-v4-flash-0731" # $0.05 / $0.16 per 1M
       "deepseek/deepseek-v4.1-flash" # 0.035 / $0.29 per 1M 
-      "xiaomi/mimo-v2.5" # $0.119 / $0.238 per 1M
-      "stepfun/step-3.5-flash" # $0.10 / $0.30 per 1M
-      "xiaomi/mimo-v2.5-pro" # $0.3045 / $0.609 per 1M
-      "qwen/qwen3.8-flash" # $0.15 / $0.47 per 1M
-      "openai/gpt-5.6-luna" # $0.20 / $1.20 per 1M
-      "openai/gpt-5.6-luna-pro" # $0.20 / $1.20 per 1M
-      "z-ai/glm-5.3-flash" # $0.07125 / $0.2375 per 1M
-      "z-ai/glm-5.2" # $0.4875 / $1.56 per 1M
     ];
 
     defaults.models.local = [
       {
-        id = "ukisai/Swift-Qwen3.8-27B";
-        name = "Swift-Qwen3.8-27B";
+        id = "ukisai/Swift-1.5-Qwen3.8-27B";
+        name = "Swift-1.5-Qwen3.8-27B";
         family = "qwen3.8";
-        toolCall = true;
         inputTypes = [ "text" "image" ];
         releaseDate = "2026-08-15";
         lastUpdated = "2026-09-13";
         ninfer = {
-          artifact = "ukisai/Swift-1.5-Qwen3.8-27b-nvfp4-w8g32-q4g64-q5g64-q6g64-bf16.v3.ninfer";
+          artifact = "ukisai/Swift-1.5-Qwen3.8-27b-nvfp4-w8g32-q4g64-q5g64-q5g64-q6g64-bf16.v3.ninfer";
         };
       }
 
       {
-        id = "ukisai/Swift-Bonsai-2-27B";
-        name = "Swift-Bonsai-2-27B";
+        id = "bottlecapai/ThinkingCap-Qwen3.8-27B";
+        name = "ThinkingCap-Qwen3.8-27B";
         family = "qwen3.8";
-        contextWindow = 262144;
-        toolCall = true;
-        inputTypes = [ "text" "image" ];
-        releaseDate = "2026-09-28";
-        lastUpdated = "2026-09-28";
-        ninfer = {
-          artifact = "ukisai/Swift-Bonsai-2-27B-NInfer-pq2-w8g32-q4g64-q5g64-q6g64-bf16.v3.ninfer";
-          spec = "mtp";
-          draftTokens = 3;
-          lmHeadDraft = true;
-        };
-      }
-
-      {
-        id = "neroued/Qwen3.8-27B-nvfp4-NInfer";
-        name = "Qwen3.8-27B-nvfp4-NInfer";
-        family = "qwen3.8";
-        toolCall = true;
         inputTypes = [ "text" "image" ];
         releaseDate = "2026-08-15";
-        lastUpdated = "2026-09-13";
-        contextWindow = 150000;
+        lastUpdated = "2026-10-10";
         ninfer = {
-          artifact = "neroued/Qwen3.8-27B-nvfp4-NInfer/qwen3_8_27b_nvfp4.ninfer";
+          artifact = "bottlecapai/ThinkingCap-Qwen3.8-27B-nvfp4-w8g32-q4g64-q5g64-q6g64-q8g32-bf16.v3.ninfer";
         };
       }
 
@@ -316,9 +283,7 @@ in
         id = "ornith-ai/Ornith-1.5-35B-A3B";
         name = "Ornith-1.5-35B-A3B";
         family = "qwen3.6";
-        contextWindow = 262144;
-        toolCall = true;
-        reasoning = false;
+        # reasoning = false;
         inputTypes = [ "text" "image" ];
         releaseDate = "2026-08-15";
         lastUpdated = "2026-08-18";
