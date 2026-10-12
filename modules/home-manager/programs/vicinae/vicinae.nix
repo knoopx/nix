@@ -1,33 +1,14 @@
-{
-  inputs,
-  config,
-  lib,
-  nixosConfig,
-  pkgs,
-  ...
-}: let
+{ inputs
+, config
+, lib
+, nixosConfig
+, pkgs
+, ...
+}:
+let
   browserDesktopEntry = nixosConfig.defaults.apps.browser.desktopEntry;
-  terminalPackage = nixosConfig.defaults.apps.terminal.package;
 
   shortcuts = [
-    {
-      name = "Slack";
-      icon = "icon://favicon/app.slack.com?fallback=icon://omnicast/image?fill%3Dprimary-text";
-      url = "https://app.slack.com/client/T069GEHD6AC/C09JKJ3HL4X";
-      app = browserDesktopEntry;
-    }
-    {
-      name = "Telegram";
-      icon = "icon://favicon/web.telegram.org?fallback=icon://omnicast/image?fill%3Dprimary-text";
-      url = "https://web.telegram.org/a/";
-      app = browserDesktopEntry;
-    }
-    {
-      name = "Discord";
-      icon = "icon://omnicast/discord";
-      url = "https://discord.com/channels/";
-      app = browserDesktopEntry;
-    }
     {
       name = "Youtube";
       icon = "icon://favicon/www.youtube.com?fallback=icon://omnicast/image?fill%3Dprimary-text";
@@ -40,44 +21,22 @@
       url = "https://www.reddit.com/";
       app = browserDesktopEntry;
     }
-    {
-      name = "WhatsApp";
-      icon = "icon://omnicast/speech-bubble-active?fill=primary-text";
-      url = "https://web.whatsapp.com/";
-      app = browserDesktopEntry;
-    }
-    {
-      name = "Spotify";
-      icon = "icon://favicon/open.spotify.com?fallback=icon://omnicast/image?fill%3Dprimary-text";
-      url = "https://open.spotify.com/";
-      app = browserDesktopEntry;
-    }
-    {
-      name = "Plex Web";
-      icon = "icon://favicon/app.plex.tv?fallback=icon://omnicast/image?fill%3Dprimary-text";
-      url = "https://app.plex.tv/desktop/";
-      app = browserDesktopEntry;
-    }
-    {
-      name = "Webull";
-      icon = "icon://favicon/app.webull.com?fallback=icon://omnicast/image?fill%3Dprimary-text";
-      url = "https://app.webull.com/stocks";
-      app = browserDesktopEntry;
-    }
   ];
 
   shortcutsJson = pkgs.writeText "vicinae-shortcuts.json" (builtins.toJSON (
-    map (s: {
-      id = "sct_${s.name}";
-      inherit (s) name icon url app;
-      openCount = 0;
-      createdAt = 0;
-      updatedAt = 0;
-      lastUsedAt = null;
-    })
-    shortcuts
+    map
+      (s: {
+        id = "sct_${s.name}";
+        inherit (s) name icon url app;
+        openCount = 0;
+        createdAt = 0;
+        updatedAt = 0;
+        lastUsedAt = null;
+      })
+      shortcuts
   ));
-in {
+in
+{
   stylix.targets.vicinae.enable = false;
 
   home.file."${config.xdg.dataHome}/vicinae/scripts".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.nix/modules/home-manager/programs/vicinae/scripts";
@@ -88,63 +47,24 @@ in {
     enable = true;
     systemd.enable = true;
 
-    extensions = map (name:
-      config.lib.vicinae.mkExtension {
-        name = name;
-        src = inputs.vicinae-extensions + "/extensions/${name}";
-      }) [
+    extensions = map
+      (name:
+        config.lib.vicinae.mkExtension {
+          name = name;
+          src = inputs.vicinae-extensions + "/extensions/${name}";
+        }) [
       "bluetooth"
       "firefox"
       "niri"
       "nix"
       "otp"
       "podman"
-      "port-killer"
-      "power-profile"
-      "process-manager"
-      "rodalies"
-      "screen-recordings"
-      "skate"
-      "stocks"
       "supergenpass"
-      "github"
-      "tmux"
-      # "brotab"
-      # "dbus"
-      # "home-assistant"
-      # "systemd"
-      # "gog"
-      # "jujutsu"
-      # "can-i-use"
-      # "cheatsheets"
-      # "cloudflare"
-      # "devdocs"
-      # "duckduckgo-image-search"
-      # "gif-search"
-      # "github-trending"
-      # "google-fonts"
-      # "hacker-news"
-      # "homeassistant"
-      # "kill-process"
-      # "knowyourmeme"
-      # "meme-generator"
-      # "notion"
-      # "plex"
-      # "raycast-ollama"
-      # "reddit-search"
-      # "regex-tester"
-      # "remove-paywall"
-      # "rhttp"
-      # "tailwindcss"
-      # "thingiverse"
-      # "translate"
-      # "weather"
-      # "wikipedia"
     ];
 
     settings = {
       "$schema" = "https://vicinae.com/schemas/config.json";
-      imports = [];
+      imports = [ ];
       close_on_focus_loss = false;
       consider_preedit = false;
       pop_to_root_on_close = false;
@@ -214,35 +134,9 @@ in {
         "toggle-action-panel" = "control+J";
       };
       providers = {
-        "@brpaz/store.raycast.brotab" = {
-          preferences = {
-            brotabPath = "/etc/profiles/per-user/${nixosConfig.defaults.username}/bin/bruvtab";
-          };
-        };
         "@knoopx/home-assistant" = {
           preferences = {
             url = "https://home.knoopx.net";
-          };
-        };
-        "@knoopx/store.vicinae.silverbullet" = {
-          preferences = {
-            silverbulletApiUrl = "https://wiki.knoopx.net";
-          };
-        };
-        "@knoopx/store.vicinae.stocks" = {
-          preferences = {
-            symbols = "NVDA,NET,MSFT,AMZN,XPEV,BABA,BTC-USD";
-          };
-        };
-        "@knoopx/store.vicinae.tmux" = {
-          preferences = {
-            terminalArgs = "start --";
-            terminalCommand = lib.getExe terminalPackage;
-          };
-        };
-        "@leiserfg/store.raycast.ssh" = {
-          preferences = {
-            terminal = lib.getExe terminalPackage;
           };
         };
         files = {
