@@ -1,6 +1,5 @@
 { config
 , pkgs
-, self
 , ...
 }: {
   home.file.".frequent-commands".source =
@@ -33,10 +32,6 @@
         fish_add_path -g "$HOME/.local/bin/"
         fish_add_path -g "$HOME/bin/"
         fish_add_path -g "$HOME/go/bin"
-
-        set -x LD_LIBRARY_PATH "/run/opengl-driver/lib/:$NIX_LD_LIBRARY_PATH"
-        set -x LIBRARY_PATH "$LD_LIBRARY_PATH"
-        set -gx TRITON_LIBCUDA_PATH /run/opengl-driver/lib/
 
         function cd_projects
           set -l selected (find ~/Projects -maxdepth 2 -type d | sk --select-1 --layout reverse --border)

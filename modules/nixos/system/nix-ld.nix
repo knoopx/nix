@@ -1,4 +1,5 @@
-{pkgs, ...}: let
+{ pkgs, ... }:
+let
   electron-deps = with pkgs; [
     alsa-lib
     asar
@@ -17,7 +18,6 @@
     libglvnd # libGL.so.1
     libxkbcommon
     nspr
-    nss
     pango
     libx11
     libxcb
@@ -156,7 +156,8 @@
     # zlib
     # zstd
   ];
-in {
+in
+{
   programs.nix-ld = {
     enable = true;
     libraries = electron-deps ++ gtk-dev ++ other;
