@@ -124,6 +124,7 @@
         "Mod+Q".action = { "close-window" = [ ]; };
         "Mod+R".action = { spawn = [ "sh" "-c" "niri msg action switch-preset-column-width; niri msg action center-window" ]; };
         "Mod+Return".action = { spawn = [ "window-control" "float-to-corner" ]; };
+        "Mod+Shift+Return".action = { spawn = [ "window-control" "float-all-to-corner" ]; };
         "Mod+Tab".action = { "focus-monitor-next" = [ ]; };
         "Mod+Shift+Tab".action = { "switch-focus-between-floating-and-tiling" = [ ]; };
         "Mod+Shift+Ctrl+L".action = { quit = { "skip-confirmation" = true; }; };
