@@ -57,7 +57,7 @@
         bind ctrl-shift-j "open_cwd"
 
         bind ctrl-j "hx"
-        bind ctrl-k "jjui"
+        bind ctrl-k "setsid changes"
         bind ctrl-p "pi"
         bind ctrl-backspace backward-kill-word
         bind ctrl-shift-backspace backward-kill-token

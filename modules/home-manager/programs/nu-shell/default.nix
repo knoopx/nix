@@ -380,13 +380,13 @@ in
         }
         
         {
-          name: launch_jjui
+          name: launch_changes
           modifier: control
           keycode: char_k
           mode: emacs
           event: {
             send: ExecuteHostCommand
-            cmd: "jjui"
+            cmd: "changes"
           }
         }
         

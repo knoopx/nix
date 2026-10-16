@@ -8,6 +8,7 @@ in
     # fish-lsp
     ast-grep # Code search using AST-based pattern matching
     binsider # Analyzer of executables using a TUI
+    changes # GPU-rendered TUI for Jujutsu VCS
     cmake # Cross-platform build system
     codemapper # Code intelligence on your CLI for AI agents
     fswatch # File system event watcher
@@ -15,7 +16,6 @@ in
     gh # GitHub CLI
     gnumake # GNU make
     jj-hunk # Jujutsu hunk splitting tool
-    jjui # TUI for Jujutsu VCS
     just # Command runner
     pi-coding-agent # Coding agent CLI
     pkg-config # Build system helper for compiler/linker flags
