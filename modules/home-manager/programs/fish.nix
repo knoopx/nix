@@ -56,6 +56,11 @@
         end
         bind ctrl-shift-r "pick_frequent_command"
 
+        function open_cwd
+          xdg-open $PWD
+        end
+        bind ctrl-shift-j "open_cwd"
+
         bind ctrl-j "hx"
         bind ctrl-k "jjui"
         bind ctrl-p "pi"
