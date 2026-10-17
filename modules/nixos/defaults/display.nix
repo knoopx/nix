@@ -88,6 +88,12 @@ with lib; {
             };
           }
           {
+            matches = [{ app-id = "projects"; }];
+            open-floating = true;
+            default-column-width.fixed = 800;
+            default-window-height.fixed = 600;
+          }
+          {
             matches = [{ app-id = "scrcpy"; }];
             open-floating = false;
             default-column-width.fixed = 472;

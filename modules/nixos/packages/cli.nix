@@ -56,7 +56,7 @@
 
     pcre # Perl-Compatible Regular Expressions library
     pick-document # Document picker (custom tool)
-    pick-project # Project picker (custom tool)
+    projects # GPU project dashboard (knoopx/projects)
     plocate # Fast file locator (updated mlocate)
     poppler-utils # PDF utilities (pdftotext, pdfinfo, pdfunite, etc.)
     project-summary # Project summary tool (custom tool)

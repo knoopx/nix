@@ -59,6 +59,12 @@
     markdown-viewer.url = "github:knoopx/markdown-viewer";
     markdown-viewer.inputs.nixpkgs.follows = "nixpkgs";
 
+    media-viewer.url = "github:knoopx/media-viewer";
+    media-viewer.inputs.nixpkgs.follows = "nixpkgs";
+
+    projects.url = "github:knoopx/projects";
+    projects.inputs.nixpkgs.follows = "nixpkgs";
+
     changes.url = "github:knoopx/changes";
     changes.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -94,6 +100,7 @@
           (final: prev: { ninfer = inputs.ninfer.packages.${system}.ninfer; })
           (final: prev: { bruvtab = inputs.bruvtab.packages.${system}.bruvtab; })
           (final: prev: { changes = inputs.changes.packages.${system}.default; })
+          (final: prev: { projects = inputs.projects.packages.${system}.default; })
           (
             final: prev:
               haumea.lib.load {
@@ -202,6 +209,7 @@
         })
         // {
           default = vmConfiguration.config.system.build.vm;
+          projects = inputs.projects.packages.${system}.default;
           installer-iso = installerConfiguration.config.system.build.isoImage;
           installer-vm-test = pkgsWithOverlays.writeShellScriptBin "installer-vm-test" ''
             set -e

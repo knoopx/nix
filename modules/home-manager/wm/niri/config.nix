@@ -12,8 +12,7 @@
     pkgs.screen-recording # Screen recording with gpu-screen-recorder
     pkgs.recording-indicator # Flashing REC indicator overlay
     pkgs.voice-input-control # Voice input recording toggle
-    pkgs.pi-project # Open pi agent for selected project
-    pkgs.pick-project # Select project via dmenu and run command
+    pkgs.projects # GPU project dashboard (knoopx/projects)
     pkgs.pick-agent # Select pi agent via dmenu and launch pi
   ];
 
@@ -101,11 +100,9 @@
 
         "Mod+J".action = { spawn = [ "browser" ]; };
         "Mod+Shift+J".action = { spawn = [ "file-manager" ]; };
-        "Mod+K".action = { spawn = [ "pick-project" "editor" ]; };
-        "Mod+Shift+K".action = { spawn = [ "pi-project" ]; };
+        "Mod+K".action = { spawn = [ "projects" ]; };
         "Mod+O".action = { spawn = [ "pick-document" "editor" ]; };
         "Mod+L".action = { spawn = [ "terminal" ]; };
-        "Mod+Shift+L".action = { spawn = [ "pick-project" "terminal" ]; };
 
         "Mod+Left".action = { "focus-column-left" = [ ]; };
         "Mod+Right".action = { "focus-column-right" = [ ]; };

@@ -229,11 +229,10 @@ in
             "MouseForward" { toggle-overview; }
             "Mod+J" { spawn "browser"; }
             "Mod+Shift+J" { spawn "file-manager"; }
-            "Mod+K" { spawn "pick-project" "editor"; }
-            "Mod+Shift+K" { spawn "pi-project"; }
+            "Mod+K" { spawn "projects"; }
             "Mod+O" { spawn "pick-document" "editor"; }
             "Mod+L" { spawn "terminal"; }
-            "Mod+Shift+L" { spawn "pick-project" "terminal"; }
+            "Mod+Shift+L" { spawn "projects"; }
             "Mod+Left" { focus-column-left; }
             "Mod+Right" { focus-column-right; }
             "Mod+Down" { focus-workspace-down; }
