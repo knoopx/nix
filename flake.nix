@@ -101,6 +101,7 @@
           (final: prev: { bruvtab = inputs.bruvtab.packages.${system}.bruvtab; })
           (final: prev: { changes = inputs.changes.packages.${system}.default; })
           (final: prev: { projects = inputs.projects.packages.${system}.default; })
+          (final: prev: { media-viewer = inputs.media-viewer.packages.${system}.default; })
           (
             final: prev:
               haumea.lib.load {
@@ -210,6 +211,7 @@
         // {
           default = vmConfiguration.config.system.build.vm;
           projects = inputs.projects.packages.${system}.default;
+          media-viewer = inputs.media-viewer.packages.${system}.default;
           installer-iso = installerConfiguration.config.system.build.isoImage;
           installer-vm-test = pkgsWithOverlays.writeShellScriptBin "installer-vm-test" ''
             set -e

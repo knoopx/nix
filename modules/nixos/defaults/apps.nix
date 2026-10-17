@@ -96,8 +96,8 @@ in {
     fileManager.package = pkgs.file-manager;
     fileManager.desktopEntry = "org.gnome.Nautilus.desktop";
 
-    imageViewer.package = pkgs.swayimg;
-    imageViewer.desktopEntry = "swayimg.desktop";
+    imageViewer.package = pkgs.media-viewer;
+    imageViewer.desktopEntry = "media-viewer.desktop";
 
     videoPlayer.package = pkgs.video-player;
     videoPlayer.desktopEntry = "mpv.desktop";

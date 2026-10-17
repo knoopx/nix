@@ -82,7 +82,7 @@ The `modules/home-manager/packages/dev/` directory contains language-specific de
     - **dev/**: Language-specific development environments (Crystal, Go, JavaScript, Nix, Python, Ruby, Rust, System)
     - **cli.nix**: Command-line interface utilities
     - **gui.nix**: Graphical user interface packages
-  - **programs/**: Application configurations (Bat, Btop, Delta, Firefox, Fish, Git, Gram, Helix, Hyprlock, JJ, Kitty, Micro, MPV, NH, Nix-index, Nu Shell, Pi-AI, Skim, Starship, Swayimg, Vicinae, Voxtype, WL-KBPtr, Yazi)
+  - **programs/**: Application configurations (Bat, Btop, Delta, Firefox, Fish, Git, Gram, Helix, Hyprlock, JJ, Kitty, Media-viewer, Micro, MPV, NH, Nix-index, Nu Shell, Pi-AI, Skim, Starship, Vicinae, Voxtype, WL-KBPtr, Yazi)
     - **firefox/**: Firefox with custom policies, profiles, and uBlock rules
     - **vicinae/**: Vicinae launcher configuration with custom scripts
     - **nu-shell/**: Nu Shell configuration with custom completions

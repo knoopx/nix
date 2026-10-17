@@ -63,7 +63,7 @@
     gnome-weather # Weather application (GNOME)
     nautilus # File manager (GNOME)
     plexamp # Plex music player (amp/Tidal integration)
-    swayimg # Image viewer for Wayland (swaywm)
+    media-viewer # Media viewer (~/Projects/gpuix-apps/media-viewer, incl. .desktop + icons)
     gnome-maps
   ];
 }

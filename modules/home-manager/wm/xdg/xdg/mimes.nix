@@ -27,12 +27,17 @@ in {
           "audio/mpeg" = music-player;
           "audio/flac" = music-player;
           "audio/vnd.wave" = music-player;
+          # Exactly the formats media-viewer decodes (MimeType= in its .desktop
+          # entry, from SUPPORTED_IMAGE_EXTENSIONS in lib/scan.ts).
+          "image/bmp" = image-viewer;
           "image/gif" = image-viewer;
           "image/jpeg" = image-viewer;
           "image/png" = image-viewer;
-          "image/svg" = image-viewer;
           "image/tiff" = image-viewer;
+          "image/vnd.microsoft.icon" = image-viewer;
           "image/webp" = image-viewer;
+          # No SVG decoder in media-viewer, so SVG goes to the browser.
+          "image/svg+xml" = browser;
           "inode/directory" = file-manager;
           "text/html" = browser;
           "text/xml" = text-editor;
