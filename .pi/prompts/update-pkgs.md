@@ -2,6 +2,15 @@
 
 Update all packages in `pkgs/` and `overlays/` to their latest versions from upstream repositories.
 
+## Execution constraints (binding for every session running this prompt)
+
+1. **Execute inline, never delegate.** Run the whole task in the session that received it. No agent-spawn, no subtask delegation, no mid-task hand-off to another agent.
+2. **One package per build, sequentially, foreground.** Each `nix build .#pkgname` is a single-package invocation. Never pass several package outputs to one `nix build` call and never run builds in parallel.
+3. **No background execution.** No `nohup`, no `&`, no background jobs for builds. Every build runs in the foreground under `timeout`.
+4. **Execute only the named steps.** Follow this prompt's procedure exactly. No improvised diagnostics — no hash-comparison experiments, no derivation spelunking, no manual hash computation. If a build misbehaves, report the exact output to the user.
+5. **No deletion or destructive operations.** No `rm`, no moving store paths, no `nix store gc`. If a stale store path blocks a hash capture, stop and report it to the user.
+6. **A repeated constraint is the full constraint set.** When the user repeats a constraint, re-read this prompt and apply every constraint together before the next action.
+
 ## Process
 
 ### 1. Identify packages with hardcoded versions
