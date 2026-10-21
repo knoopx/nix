@@ -17,9 +17,6 @@
     traefik-proxy = {
       enable = true;
       domain = "knoopx.net";
-      hostServices = {
-        glance = 9000;
-      };
     };
   };
 }

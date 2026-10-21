@@ -60,7 +60,7 @@ The `modules/home-manager/packages/dev/` directory contains language-specific de
 
 ### My Machines
 
-- **hosts/desktop/**: Main workstation with NVIDIA CUDA, BTRFS, container services (Watchtower, LLM), hardware-accelerated AI, and Glance dashboard
+- **hosts/desktop/**: Main workstation with NVIDIA CUDA, BTRFS, container services (Watchtower, LLM), and hardware-accelerated AI
 - **hosts/minibookx/**: Chuwi Minibook X N150 laptop with hardware-specific drivers and power management
 - **hosts/hi10max/**: Touchscreen tablet with configurable touch gestures via julianjc84's niri fork
 - **hosts/vm/**: Virtual machine setup for testing with demo scripts

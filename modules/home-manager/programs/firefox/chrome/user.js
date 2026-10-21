@@ -39,7 +39,7 @@ user_pref("browser.newtabpage.activity-stream.telemetry", false);
 user_pref("browser.newtabpage.enabled", false);
 user_pref("browser.newtabpage.enhanced", true);
 user_pref("browser.ping-centre.telemetry", false);
-user_pref("browser.startup.homepage", "https://glance.knoopx.net");
+user_pref("browser.startup.homepage", "about:blank");
 user_pref("browser.urlbar.suggest.calculator", true);
 user_pref("browser.urlbar.unitConversion.enabled", true);
 user_pref("datareporting.healthreport.service.enabled", false);
