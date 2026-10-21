@@ -55,7 +55,6 @@
     # wike               # Wikipedia reader (GNOME)
     # wildcard           # Regular expression tester (GNOME)
     baobab # Disk usage analyzer (pie chart visualization)
-    kuva # Image viewer for Wayland
     drawing # Vector drawing app (MyPaint fork, GNOME)
     evince # Document viewer (PDF, PostScript, etc.)
     file-roller # Archive manager (tar, zip, 7z, etc.)
