@@ -1,10 +1,10 @@
-journalctl -f -u podman-llm.service
+journalctl --user -f -u basalt.service
 nh clean all
 nh home switch
 nh os switch
 nix flake update
 sudo podman system prune -a
-sudo systemctl stop podman-llm.service
-sudo systemctl start podman-llm.service
-sudo systemctl restart podman-llm.service
+systemctl --user stop basalt.service
+systemctl --user start basalt.service
+systemctl --user restart basalt.service
 

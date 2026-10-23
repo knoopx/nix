@@ -50,9 +50,6 @@
     nixos-avf.url = "github:nix-community/nixos-avf";
     nixos-avf.inputs.nixpkgs.follows = "nixpkgs";
 
-    ninfer.url = "github:knoopx/ninfer";
-    ninfer.inputs.nixpkgs.follows = "nixpkgs";
-
     snapcompact-cli.url = "github:knoopx/snapcompact-cli";
     snapcompact-cli.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -97,7 +94,6 @@
           inputs.astal-shell.overlays.default
           (self: super: { firefox-addons = inputs.firefox-addons.packages.${system}; })
           (self: super: { vicinaehq = inputs.vicinaehq; })
-          (final: prev: { ninfer = inputs.ninfer.packages.${system}.ninfer; })
           (final: prev: { bruvtab = inputs.bruvtab.packages.${system}.bruvtab; })
           (final: prev: { changes = inputs.changes.packages.${system}.default; })
           (final: prev: { projects = inputs.projects.packages.${system}.default; })

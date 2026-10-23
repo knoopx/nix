@@ -439,26 +439,6 @@
         "type": "github"
       }
     },
-    "ninfer": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1792070546,
-        "narHash": "sha256-qoHSzGk0qzNMlQ/7v9Giy20r0TirhAgYAhvUeVSBltE=",
-        "owner": "knoopx",
-        "repo": "ninfer",
-        "rev": "6ddd21bb4b6dc5750a43399cdbf71e4d909fa597",
-        "type": "github"
-      },
-      "original": {
-        "owner": "knoopx",
-        "repo": "ninfer",
-        "type": "github"
-      }
-    },
     "niri": {
       "inputs": {
         "niri-stable": "niri-stable",
@@ -706,7 +686,6 @@
         "home-manager": "home-manager",
         "markdown-viewer": "markdown-viewer",
         "media-viewer": "media-viewer",
-        "ninfer": "ninfer",
         "niri": "niri",
         "niri-touch": "niri-touch",
         "nix-colors": "nix-colors",

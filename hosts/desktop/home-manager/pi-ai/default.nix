@@ -88,46 +88,45 @@ with lib; let
     };
   };
 
-  models = map
-    (model: ({
-      id = model.id;
-      name = model.name;
-      family = model.family;
-      tool_call = model.toolCall;
-      reasoning = model.reasoning;
-      attachment = elem "image" model.inputTypes;
-      input = model.inputTypes;
-      output = model.outputTypes;
-      open_weights = model.openWeights;
-      release_date = model.releaseDate;
-      last_updated = model.lastUpdated;
+  # basalt serves the single local model (desktop is the only GPU host).
+  localModel = config.basalt.model;
+
+  models = [
+    ({
+      id = localModel.id;
+      name = localModel.name;
+      family = localModel.family;
+      tool_call = localModel.toolCall;
+      reasoning = localModel.reasoning;
+      attachment = elem "image" localModel.inputTypes;
+      input = localModel.inputTypes;
+      output = localModel.outputTypes;
+      open_weights = localModel.openWeights;
+      release_date = localModel.releaseDate;
+      last_updated = localModel.lastUpdated;
       cost = {
-        input = model.costInput;
-        output = model.costOutput;
-        cacheRead = model.costCacheRead;
-        cacheWrite = model.costCacheWrite;
+        input = localModel.costInput;
+        output = localModel.costOutput;
+        cacheRead = localModel.costCacheRead;
+        cacheWrite = localModel.costCacheWrite;
       };
-      contextWindow = model.contextWindow;
-      maxTokens = model.maxTokens;
+      contextWindow = localModel.contextWindow;
+      maxTokens = localModel.maxTokens;
       compat = {
-        supportsDeveloperRole = model.compatSupportsDeveloperRole;
-        maxTokensField = model.compatMaxTokensField;
+        supportsDeveloperRole = localModel.compatSupportsDeveloperRole;
+        maxTokensField = localModel.compatMaxTokensField;
       };
-    }) // optionalAttrs (model.thinkingLevelMap != { }) {
-      thinkingLevelMap = model.thinkingLevelMap;
-    }
-    )
-    nixosConfig.defaults.models.local;
+    } // optionalAttrs (localModel.thinkingLevelMap != { }) {
+      thinkingLevelMap = localModel.thinkingLevelMap;
+    })
+  ];
+
+  # Cloud model identifiers for settings.json enabledModels.
+  cloudModels = [ "deepseek/deepseek-v4.1-flash" ]; # 0.035 / $0.29 per 1M
 
   # Settings.json model management
-  enabledModels = map (m: "local/${m.id}") nixosConfig.defaults.models.local
-    ++ nixosConfig.defaults.models.cloud;
-  defaultModel =
-    if (length nixosConfig.defaults.models.local) > 0
-    then "local/${(head nixosConfig.defaults.models.local).id}"
-    else null;
-
-  baseUrl = nixosConfig.defaults.models.localBaseUrl;
+  enabledModels = [ "local/${localModel.id}" ] ++ cloudModels;
+  defaultModel = "local/${localModel.id}";
 
   settingsJson = {
     defaultProvider = "local";
@@ -162,45 +161,49 @@ with lib; let
   # MCP servers come from nixos/defaults/mcp.nix (defaults.mcp.servers);
   # shape them into mcp.json entries, dropping unset fields so the file stays
   # clean (stdio servers: command + args; remote servers: url).
-  mcpServersJson = mapAttrs (_: server:
-    (optionalAttrs (server.command != null) {
-      inherit (server) command args;
-    })
-    // optionalAttrs (server.url != null) {
-      inherit (server) url;
-    }
-    // optionalAttrs (server.description != "") {
-      inherit (server) description;
-    }
-  ) nixosConfig.defaults.mcp.servers;
+  mcpServersJson = mapAttrs
+    (_: server:
+      (optionalAttrs (server.command != null) {
+        inherit (server) command args;
+      })
+      // optionalAttrs (server.url != null) {
+        inherit (server) url;
+      }
+      // optionalAttrs (server.description != "") {
+        inherit (server) description;
+      }
+    )
+    nixosConfig.defaults.mcp.servers;
 
 in
 {
-  home.file = {
-    ".pi/agent/themes/custom.json".text = builtins.toJSON theme;
-    ".pi/agent/models.json".text = builtins.toJSON {
-      providers = {
-        local = {
-          inherit baseUrl;
-          apiKey = "nokey";
-          api = "openai-completions";
-          inherit models;
+  config = {
+    home.file = {
+      ".pi/agent/themes/custom.json".text = builtins.toJSON theme;
+      ".pi/agent/models.json".text = builtins.toJSON {
+        providers = {
+          local = {
+            baseUrl = "http://localhost:5090/v1";
+            apiKey = "nokey";
+            api = "openai-completions";
+            inherit models;
+          };
         };
       };
+      ".pi/agent/mcp.json".text = builtins.toJSON { mcpServers = mcpServersJson; };
     };
-    ".pi/agent/mcp.json".text = builtins.toJSON { mcpServers = mcpServersJson; };
-  };
 
-  # Seed settings.json on fresh hosts, then merge the managed model-management
-  # fields into it. The file is not home-managed, so user edits are preserved.
-  home.activation.updatePiAiSettings = ''
-    if command -v jq >/dev/null 2>&1; then
-      mkdir -p "$(dirname "${settingsJsonPath}")"
-      if [ ! -f "${settingsJsonPath}" ]; then
-        printf '%s\n' '${settingsJsonText}' > "${settingsJsonPath}"
+    # Seed settings.json on fresh hosts, then merge the managed model-management
+    # fields into it. The file is not home-managed, so user edits are preserved.
+    home.activation.updatePiAiSettings = ''
+      if command -v jq >/dev/null 2>&1; then
+        mkdir -p "$(dirname "${settingsJsonPath}")"
+        if [ ! -f "${settingsJsonPath}" ]; then
+          printf '%s\n' '${settingsJsonText}' > "${settingsJsonPath}"
+        fi
+        jq '${jqFilter}' "${settingsJsonPath}" > "${settingsJsonPath}.tmp" \
+          && mv "${settingsJsonPath}.tmp" "${settingsJsonPath}"
       fi
-      jq '${jqFilter}' "${settingsJsonPath}" > "${settingsJsonPath}.tmp" \
-        && mv "${settingsJsonPath}.tmp" "${settingsJsonPath}"
-    fi
-  '';
+    '';
+  };
 }
