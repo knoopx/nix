@@ -1,11 +1,11 @@
-{
-  config,
-  lib,
-  pkgs,
-  modulesPath,
-  targetSystem,
-  ...
-}: let
+{ config
+, lib
+, pkgs
+, modulesPath
+, targetSystem
+, ...
+}:
+let
   system = "x86_64-linux";
 
   # Unattended installer script
@@ -118,7 +118,8 @@
     }
     sleep 3600
   '';
-in {
+in
+{
   nixpkgs.hostPlatform = system;
 
   imports = [
@@ -138,9 +139,8 @@ in {
   isoImage.volumeID = "KOS_INSTALLER";
 
   # Quiet boot for cleaner installer experience
-  boot.kernelParams = ["quiet" "systemd.unit=getty.target"];
+  boot.kernelParams = [ "quiet" "systemd.unit=getty.target" ];
   boot.supportedFilesystems.zfs = lib.mkForce true;
-  boot.initrd.systemd.enable = true;
 
   # System state version
   system.stateVersion = lib.mkDefault lib.trivial.release;
@@ -149,7 +149,7 @@ in {
   systemd.services."getty@tty1" = {
     overrideStrategy = "asDropin";
     serviceConfig = {
-      ExecStart = ["" installerFailsafe];
+      ExecStart = [ "" installerFailsafe ];
       Restart = "no";
       StandardInput = "tty";
     };

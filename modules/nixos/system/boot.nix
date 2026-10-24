@@ -47,7 +47,6 @@ in
     };
 
     initrd = {
-      systemd.enable = true;
       systemd.services.initrd-message = {
         description = "Display ownership message";
         unitConfig.DefaultDependencies = false;
