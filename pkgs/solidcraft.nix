@@ -1,6 +1,16 @@
 {pkgs}: let
   pname = "solidcraft";
-  version = "0.23.0";
+  version = "0.44.1";
+
+  # Desktop id of the app (renamed from ai.storyteller.solidcraft when the
+  # project moved to Tangency Labs); it names the desktop, MIME, AppStream and
+  # icon files in the source tree.
+  appId = "io.tangencylabs.solidcraft";
+
+  # v0.44.1 release date, used for the AppStream <release date=..> (fixed so
+  # the result stays reproducible, where upstream's package.sh uses the build
+  # date).
+  releaseDate = "2026-11-17";
 
   # The app dlopen's its windowing/rendering libraries at runtime: winit opens
   # the window through the Wayland/X11 client libs, wgpu renders through the
@@ -33,10 +43,10 @@ in
       owner = "bherbruck";
       repo = "solidcraft";
       tag = "v${version}";
-      hash = "sha256-L2d1qBLVk8VdVWjnHvWfBZMDK+NVt0pl4FgY3GBx5U4=";
+      hash = "sha256-8TTxQSwm+aNs/vAhDuQyZImYWLDkrKAEoWTa0bBx3r8=";
     };
 
-    cargoHash = "sha256-YvE+eZkvUIFYkKEBcroEFVQCtQyA1DksuiezyuEffRw=";
+    cargoHash = "sha256-9hbjynTFQZmQQTEZf4ohx7q28yS3sapofmec7EqFyi8=";
 
     # Desktop app + headless CLI (the wasm web runner is excluded). The
     # [patch.crates-io] vendor/ overrides in Cargo.toml resolve inside the
@@ -62,26 +72,36 @@ in
     buildInputs = runtimeLibs;
 
     postInstall = ''
+      appId="${appId}"
+
       # The upstream desktop and MIME files live in assets/platforms/linux
       # (the packaging/linux layout is for AppImage/deb/snap only).
-      install -Dm644 assets/platforms/linux/ai.storyteller.solidcraft.desktop \
-        $out/share/applications/ai.storyteller.solidcraft.desktop
+      install -Dm644 "assets/platforms/linux/$appId.desktop" \
+        "$out/share/applications/$appId.desktop"
       # The upstream entry launches by bare name; point it at the wrapped binary.
       # TryExec must go first: "Exec=solidcraft" is a substring of
       # "TryExec=solidcraft", so replacing Exec first would rewrite the TryExec
       # line and the --replace-fail check below would no longer match.
-      substituteInPlace $out/share/applications/ai.storyteller.solidcraft.desktop \
+      substituteInPlace "$out/share/applications/$appId.desktop" \
         --replace-fail "TryExec=solidcraft" "TryExec=$out/bin/solidcraft" \
         --replace-fail "Exec=solidcraft" "Exec=$out/bin/solidcraft"
-      install -Dm644 assets/platforms/linux/ai.storyteller.solidcraft.mime.xml \
-        $out/share/mime/packages/ai.storyteller.solidcraft.xml
+      install -Dm644 "assets/platforms/linux/$appId.mime.xml" \
+        "$out/share/mime/packages/$appId.xml"
 
-      # The CLI draws the same packaging icons as the other Linux
-      # distributions.
+      # AppStream metadata: upstream ships a template that package.sh fills in
+      # with the version and the build date.
+      mkdir -p "$out/share/metainfo"
+      substitute "assets/platforms/linux/$appId.metainfo.xml.in" \
+        "$out/share/metainfo/$appId.metainfo.xml" \
+        --replace-fail "@VERSION@" "${version}" \
+        --replace-fail "@DATE@" "${releaseDate}"
+
+      # The hicolor icons are pre-rendered in the repo, which is what upstream
+      # package.sh installs — no need to run the freshly built CLI here (that
+      # would break cross builds).
       for size in 16 24 32 48 64 128 256 512; do
-        icon=$out/share/icons/hicolor/$size\x$size/apps/ai.storyteller.solidcraft.png
-        mkdir -p "$(dirname "$icon")"
-        $out/bin/solidcraft-cli icon --size "$size" --out "$icon" >/dev/null
+        install -Dm644 "assets/icons/app/linux/exports/hicolor/''${size}x''${size}/apps/$appId.png" \
+          "$out/share/icons/hicolor/''${size}x''${size}/apps/$appId.png"
       done
     '';
 

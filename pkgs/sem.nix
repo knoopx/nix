@@ -1,11 +1,11 @@
 {pkgs, ...}:
 pkgs.stdenv.mkDerivation rec {
   pname = "sem";
-  version = "0.28.1";
+  version = "0.30.1";
 
   src = pkgs.fetchurl {
     url = "https://github.com/Ataraxy-Labs/sem/releases/download/v${version}/sem-linux-x86_64.tar.gz";
-    hash = "sha256-Rlcpqt4+a8UEELLw6OsAfomzDMyn0TBQOjPNegDJzQQ=";
+    hash = "sha256-pnOoRI0kKU6mPCo2bbxCW+62O3ZTMiCU9rTUNFQG/7k=";
   };
 
   sourceRoot = ".";

@@ -1,12 +1,12 @@
 {pkgs}: let
   pname = "codemapper";
-  version = "0-unstable-2026-05-31";
+  version = "0-unstable-2026-11-12";
 
   src = pkgs.fetchFromGitHub {
     owner = "p1rallels";
     repo = "codemapper";
-    rev = "c93ea97a405bf740efb1427deb02bf2a7f279972";
-    sha256 = "sha256-i2+lU7mghnDDjAg7GJu8iJXR43Fj3Xvifr3EIQsr95U=";
+    rev = "915e0ece8139b99b8fd01f6a07c00740741c0e53";
+    sha256 = "sha256-xaZsaTvW03cnD6LfJYlagW3RVV/+y6nSKab/XR0aPLY=";
   };
 in
   pkgs.rustPlatform.buildRustPackage {

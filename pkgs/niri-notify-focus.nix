@@ -1,12 +1,12 @@
 {pkgs}: let
   pname = "niri-notify-focus";
-  version = "0.2.1";
+  version = "0.2.2";
 
   src = pkgs.fetchFromGitHub {
     owner = "Oaklight";
     repo = pname;
     rev = "v${version}";
-    hash = "sha256-POaBIo5k4ukVTuDxaVqnc2Z+D1wk0DB6ny6U1CbaCB4=";
+    hash = "sha256-HDeRnw2ucXpRA5q/e5dangERDp1iMUd4O/XUIVNCg7k=";
   };
 
   dbus-python = pkgs.python3.pkgs."dbus-python";

@@ -6,12 +6,12 @@ let
   py = pkgs.python314.pkgs;
   onnxruntime-gpu = py.buildPythonPackage rec {
     pname = "onnxruntime-gpu";
-    version = "1.31.0";
+    version = "1.32.0";
     format = "wheel";
 
     src = pkgs.fetchurl {
-      url = "https://files.pythonhosted.org/packages/82/04/2c5694fd87bbcbb8a34008daa21d8b2cde2dc331985be98a9fc1bbbe9ec0/onnxruntime_gpu-1.31.0-cp314-cp314-manylinux_2_28_x86_64.whl";
-      hash = "sha256-lrwlknJ6oRmmZLdcyp6ELWepirbmtRtBQErbxAv3zKY=";
+      url = "https://files.pythonhosted.org/packages/3f/dd/96aa2326c63667e65282733ce6fa1206389f9f62a62d19187ffb4523b311/onnxruntime_gpu-1.32.0-cp314-cp314-manylinux_2_28_x86_64.whl";
+      hash = "sha256-mKTsFt08Oc/wnx/LwR/nzYB02ZU+5so4J9XChHwqkts=";
     };
 
     nativeBuildInputs = [ pkgs.autoPatchelfHook ];

@@ -1,7 +1,7 @@
 { pkgs }:
 let
   pname = "shapecraft";
-  version = "0.9.3";
+  version = "0.10.1";
 
   # Open CASCADE is the geometric kernel: crates/kernel-occt compiles a C++
   # shim against its headers and links libTK* dynamically, so OCCT is needed at
@@ -55,10 +55,10 @@ pkgs.rustPlatform.buildRustPackage (finalAttrs: {
     owner = "jackharvest";
     repo = "shapecraft";
     tag = finalAttrs.tag;
-    hash = "sha256-isBdaH9rOa6ZWF8MljaXRokK4imDHWCy6+Fj5/1p5eg=";
+    hash = "sha256-thjndyIpYnze4Zyw+ZYOIGuLOKq2gR/gKnbVpYBq9zY=";
   };
 
-  cargoHash = "sha256-ySCfpVsxId2AIIkQqz1Rp/Ur2qQrlXEQ+oUhakmarQg=";
+  cargoHash = "sha256-UKUsV8d7y/QZeoZOvP/yt9NUTXsqA3K7OSBIwbr5BTs=";
 
   # Desktop app and the CLI/MCP server; skip the snap renderer, the Android
   # cdylib, and xtask.

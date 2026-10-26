@@ -1,13 +1,13 @@
 final: prev: {
   cross-stream = prev.rustPlatform.buildRustPackage rec {
     pname = "cross-stream";
-    version = "0.14.1";
+    version = "0.16.0";
 
     src = prev.fetchFromGitHub {
       owner = "cablehead";
       repo = "xs";
-      rev = "v0.14.1";
-      hash = "sha256-5dzYz0gyIYInxxV9qdMDB8XmAQqKswH5rl8Yi839oWc=";
+      rev = "v${version}";
+      hash = "sha256-xwhb8VTCuS6ZTL0DHAitFMP6cG0171hBsqmW1GZKv4g=";
     };
 
     cargoLock = {
