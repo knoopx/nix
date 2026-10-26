@@ -91,7 +91,7 @@
 
   # mDNS for easy access (ssh knoopx@android.local)
   services.avahi = {
-    publish.addresses = true;
+    settings.publish.publish-addresses = true;
   };
 
   programs.fish.enable = true;
