@@ -54,7 +54,6 @@
     p7zip # 7-Zip implementation (archive tool)
     patch # Patch utility
 
-    pcre # Perl-Compatible Regular Expressions library
     pick-document # Document picker (custom tool)
     projects # GPU project dashboard (knoopx/projects)
     plocate # Fast file locator (updated mlocate)

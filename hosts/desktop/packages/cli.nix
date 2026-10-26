@@ -69,7 +69,6 @@
     # nethogs              # Per-process network bandwidth monitor
     # ox                   # Terminal-based text editor (Rust)
     # patchelf             # ELF file patcher (modify rpath, interpreter, etc.)
-    # pcre2                # Perl-Compatible Regular Expressions library
     # perl                 # Perl programming language
     # posting              # HTTP client (broken, installed as uv tool)
     # python313Packages.markitdown  # Convert documents (PDF, HTML, etc.) to Markdown
