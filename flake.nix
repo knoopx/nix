@@ -62,6 +62,9 @@
     media-viewer.url = "github:knoopx/media-viewer";
     media-viewer.inputs.nixpkgs.follows = "nixpkgs";
 
+    opensnitch-ui-gtk4.url = "github:knoopx/opensnitch-ui-gtk4";
+    opensnitch-ui-gtk4.inputs.nixpkgs.follows = "nixpkgs";
+
     calc.url = "github:knoopx/calc";
     calc.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -70,6 +73,9 @@
 
     changes.url = "github:knoopx/changes";
     changes.inputs.nixpkgs.follows = "nixpkgs";
+
+    mu.url = "github:knoopx/mu";
+    mu.inputs.nixpkgs.follows = "nixpkgs";
 
     disko.url = "github:nix-community/disko";
     disko.inputs.nixpkgs.follows = "nixpkgs";
@@ -103,7 +109,9 @@
           (final: prev: { bruvtab = inputs.bruvtab.packages.${system}.bruvtab; })
           (final: prev: { changes = inputs.changes.packages.${system}.default; })
           (final: prev: { projects = inputs.projects.packages.${system}.default; })
+          (final: prev: { mu = inputs.mu.packages.${system}.default; })
           (final: prev: { media-viewer = inputs.media-viewer.packages.${system}.default; })
+          (final: prev: { opensnitch-ui-gtk4 = inputs.opensnitch-ui-gtk4.packages.${system}.default; })
           (
             final: prev:
               haumea.lib.load {
@@ -213,6 +221,7 @@
         // {
           default = vmConfiguration.config.system.build.vm;
           projects = inputs.projects.packages.${system}.default;
+          mu = inputs.mu.packages.${system}.default;
           media-viewer = inputs.media-viewer.packages.${system}.default;
           installer-iso = installerConfiguration.config.system.build.isoImage;
           installer-vm-test = pkgsWithOverlays.writeShellScriptBin "installer-vm-test" ''
