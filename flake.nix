@@ -59,6 +59,9 @@
     media-viewer.url = "github:knoopx/media-viewer";
     media-viewer.inputs.nixpkgs.follows = "nixpkgs";
 
+    calc.url = "github:knoopx/calc";
+    calc.inputs.nixpkgs.follows = "nixpkgs";
+
     projects.url = "github:knoopx/projects";
     projects.inputs.nixpkgs.follows = "nixpkgs";
 

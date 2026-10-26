@@ -203,6 +203,26 @@
         "type": "github"
       }
     },
+    "calc": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1793019699,
+        "narHash": "sha256-LyHaPB8UsBcqNi1hsywlYHqgl4uQUUvJS8MkV/+Z1Ro=",
+        "owner": "knoopx",
+        "repo": "calc",
+        "rev": "cb07e6870f5e023e5827c1158068c84765e7bc40",
+        "type": "github"
+      },
+      "original": {
+        "owner": "knoopx",
+        "repo": "calc",
+        "type": "github"
+      }
+    },
     "changes": {
       "inputs": {
         "nixpkgs": [
@@ -273,11 +293,11 @@
       },
       "locked": {
         "dir": "pkgs/firefox-addons",
-        "lastModified": 1792945979,
-        "narHash": "sha256-tcqsR1GxSr7Ge3ZrQ0DFoSkCGt1FbUMwoFcN9DpmRL4=",
+        "lastModified": 1792987353,
+        "narHash": "sha256-j2fQBuAS17z5k4TkOktU8be7DCNuzzjbKps0CJkltIY=",
         "owner": "rycee",
         "repo": "nur-expressions",
-        "rev": "90468e8bfea09d8b7f5184a410dfcb209ccf6bec",
+        "rev": "058d0adf37456c70e50e52b34640d1d555ff9653",
         "type": "gitlab"
       },
       "original": {
@@ -386,11 +406,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1792896866,
-        "narHash": "sha256-/0tELNnhdSnP+bHSdWiEe6KpfSwi6WrTnT9cm/jNkjA=",
+        "lastModified": 1793033486,
+        "narHash": "sha256-fXVURa0+CSCgaxLt8tmPNJq2U+fGYOwbk5j2YUe7kSc=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "c216bf5a1f173b0481bd5c8c489ebe5595ecc68c",
+        "rev": "7db163b2aee7e410e396b48aed02f646d742b9b8",
         "type": "github"
       },
       "original": {
@@ -426,11 +446,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1792745282,
-        "narHash": "sha256-Ca8iWII8e6g4wLenOLrGhkhTAItzA1T1qpMK+JqUDW0=",
+        "lastModified": 1793045552,
+        "narHash": "sha256-e3slbl1E5HWfnOoVlf6yHtQSmtasMEFjG4qn5mZ86Vc=",
         "owner": "knoopx",
         "repo": "media-viewer",
-        "rev": "62c542b488e7b9ad7fbb7b9fbb6d3da423e3035f",
+        "rev": "35630688893eef52e84718061ae7650de6290797",
         "type": "github"
       },
       "original": {
@@ -562,11 +582,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1792812153,
-        "narHash": "sha256-GNxqGToDYDZH2M4YeIj5nLPEyljtn3hEdIFY1/JNm0M=",
-        "rev": "674a2028661e550a97400c1cc992b9cca9a668a1",
+        "lastModified": 1792842277,
+        "narHash": "sha256-lrp+A0ZwQN3V0tSZP6vVFIX/16FFOzr19mSup8XD80w=",
+        "rev": "d3b13ad75cc492690728f9307e443dec9ef9a20e",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixpkgs/nixpkgs-26.11pre1100667.674a2028661e/nixexprs.tar.zst"
+        "url": "https://releases.nixos.org/nixpkgs/nixpkgs-26.11pre1100901.d3b13ad75cc4/nixexprs.tar.zst"
       },
       "original": {
         "id": "nixpkgs",
@@ -679,6 +699,7 @@
         "astal-shell": "astal-shell",
         "betterfox": "betterfox",
         "bruvtab": "bruvtab",
+        "calc": "calc",
         "changes": "changes",
         "disko": "disko",
         "firefox-addons": "firefox-addons",

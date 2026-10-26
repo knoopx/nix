@@ -1,4 +1,7 @@
-{ pkgs, ... }: {
+{ inputs
+, pkgs
+, ...
+}: {
   environment.systemPackages = with pkgs; [
     nfoview # .NFO file viewer (custom, GTK-based)
     nicotine-plus # SoulSeek P2P file-sharing client (GNOME)
@@ -12,7 +15,6 @@
     gridcraft
     solidcraft
     zapfast
-    # orbit
-    # quill
+    inputs.calc.packages.x86_64-linux.default
   ];
 }
