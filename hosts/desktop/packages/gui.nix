@@ -7,14 +7,12 @@
     nicotine-plus # SoulSeek P2P file-sharing client (GNOME)
     prusa-slicer # 3D printer G-code generator
     transmission_4-gtk # BitTorrent client (GTK/GNOME)
-    bobby
     photocraft
     figcraft
-    deckcraft
-    wordcraft
-    gridcraft
     solidcraft
+    shapecraft
     zapfast
+    # twindesk comes from modules/nixos/services/twindesk.nix, on every host.
     inputs.calc.packages.x86_64-linux.default
   ];
 }

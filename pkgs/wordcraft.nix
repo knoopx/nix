@@ -1,7 +1,7 @@
 { pkgs }:
 let
   pname = "wordcraft";
-  version = "0.11.0";
+  version = "0.18.1";
   # NVIDIA Vulkan ICD (share/vulkan/icd.d/nvidia_icd.json + lib/libGLX_nvidia.so.0).
   # In current nixpkgs the driver lives under linuxPackages, and its src is
   # gated on acceptLicense (the repo config only sets allowUnfree).
@@ -34,10 +34,10 @@ pkgs.rustPlatform.buildRustPackage (finalAttrs: {
     owner = "storytold";
     repo = "wordcraft";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-KykZpvpFAbUkYLjEigX8813tx+IMCHIf7MisSpC8qjQ=";
+    hash = "sha256-n8BQIiX6C3D8pd8pil/reM/ffSW+cPEsI/OuQSUrYus=";
   };
 
-  cargoHash = "sha256-UGAz/7P//xjWivV+Zhh8ahi5XJEPITdBOATmtW+cYQs=";
+  cargoHash = "sha256-gsiSbjdpjKKtWfYr2xcyLiGWamy7qGGSKOraRvnaVAM=";
 
   # Build only the native apps; skip xtask.
   cargoBuildFlags = [
@@ -48,6 +48,39 @@ pkgs.rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   doCheck = false;
+
+  # `cargo vendor` only packs packages in the dependency graph, so the
+  # [patch.crates-io] entries cargo marks as [[patch.unused]] in Cargo.lock
+  # (here: egui_demo_lib, egui_inspection, egui_system_font_provider) have no
+  # crate directory in the vendored source, and the offline build aborts with
+  #   error: patch location `https://github.com/storytold/egui.git?rev=...'
+  #          does not contain packages matching `egui_demo_lib'
+  # Drop exactly those entries, scoped to the [patch...] tables so a crate that
+  # is also declared in [workspace.dependencies] keeps that line. Cargo.lock is
+  # untouched, so cargoHash (vendor tree from the unpatched src) holds.
+  postPatch = ''
+    patchUnused=$(mktemp)
+    sed -n '/^\[\[patch\.unused\]\]/{n;s/^name = "\(.*\)"$/\1/p;}' Cargo.lock > "$patchUnused"
+    if [ -s "$patchUnused" ]; then
+      echo "Dropping [patch.*] entries cargo marks as unused: $(tr '\n' ' ' < "$patchUnused")"
+      awk '
+        NR == FNR { drop[$0] = 1; next }
+        /^\[/ { inPatch = ($0 ~ /^\[patch([^A-Za-z0-9_-]|$)/) }
+        {
+          key = $0
+          sub(/^[ \t]*/, "", key)
+          eq = index(key, "=")
+          if (inPatch && eq > 0) {
+            sub(/[ \t]*=.*$/, "", key)
+            gsub(/^"|"$/, "", key)
+            if (key in drop) { print "  dropped: " $0 > "/dev/stderr"; next }
+          }
+          print
+        }
+      ' "$patchUnused" Cargo.toml > Cargo.toml.patched
+      mv Cargo.toml.patched Cargo.toml
+    fi
+  '';
 
   nativeBuildInputs = [ pkgs.makeWrapper ];
 
