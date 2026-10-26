@@ -88,45 +88,46 @@ with lib; let
     };
   };
 
-  # basalt serves the single local model (desktop is the only GPU host).
-  localModel = config.basalt.model;
+  # Every model basalt serves (desktop is the only GPU host). The router loads one
+  # at a time, so a request's model id picks the entry: pi's id equals the model's
+  # alias, and asking for another model waits through a swap.
+  localModels = config.basalt.models;
 
-  models = [
-    ({
-      id = localModel.id;
-      name = localModel.name;
-      family = localModel.family;
-      tool_call = localModel.toolCall;
-      reasoning = localModel.reasoning;
-      attachment = elem "image" localModel.inputTypes;
-      input = localModel.inputTypes;
-      output = localModel.outputTypes;
-      open_weights = localModel.openWeights;
-      release_date = localModel.releaseDate;
-      last_updated = localModel.lastUpdated;
-      cost = {
-        input = localModel.costInput;
-        output = localModel.costOutput;
-        cacheRead = localModel.costCacheRead;
-        cacheWrite = localModel.costCacheWrite;
-      };
-      contextWindow = localModel.contextWindow;
-      maxTokens = localModel.maxTokens;
-      compat = {
-        supportsDeveloperRole = localModel.compatSupportsDeveloperRole;
-        maxTokensField = localModel.compatMaxTokensField;
-      };
-    } // optionalAttrs (localModel.thinkingLevelMap != { }) {
-      thinkingLevelMap = localModel.thinkingLevelMap;
-    })
-  ];
+  models = map (localModel: {
+    id = localModel.id;
+    name = localModel.name;
+    family = localModel.family;
+    tool_call = localModel.toolCall;
+    reasoning = localModel.reasoning;
+    attachment = elem "image" localModel.inputTypes;
+    input = localModel.inputTypes;
+    output = localModel.outputTypes;
+    open_weights = localModel.openWeights;
+    release_date = localModel.releaseDate;
+    last_updated = localModel.lastUpdated;
+    cost = {
+      input = localModel.costInput;
+      output = localModel.costOutput;
+      cacheRead = localModel.costCacheRead;
+      cacheWrite = localModel.costCacheWrite;
+    };
+    contextWindow = localModel.contextWindow;
+    maxTokens = localModel.maxTokens;
+    compat = {
+      supportsDeveloperRole = localModel.compatSupportsDeveloperRole;
+      maxTokensField = localModel.compatMaxTokensField;
+    };
+  } // optionalAttrs (localModel.thinkingLevelMap != { }) {
+    thinkingLevelMap = localModel.thinkingLevelMap;
+  }) localModels;
 
   # Cloud model identifiers for settings.json enabledModels.
   cloudModels = [ "deepseek/deepseek-v4.1-flash" ]; # 0.035 / $0.29 per 1M
 
-  # Settings.json model management
-  enabledModels = [ "local/${localModel.id}" ] ++ cloudModels;
-  defaultModel = "local/${localModel.id}";
+  # Settings.json model management; the first served model is the default, so the
+  # common path never pays for a swap.
+  enabledModels = map (localModel: "local/${localModel.id}") localModels ++ cloudModels;
+  defaultModel = "local/${(head localModels).id}";
 
   settingsJson = {
     defaultProvider = "local";
