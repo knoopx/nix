@@ -715,6 +715,7 @@
         "projects": "projects",
         "snapcompact-cli": "snapcompact-cli",
         "stylix": "stylix",
+        "twindesk": "twindesk",
         "usercontent-css": "usercontent-css",
         "vicinae-extensions": "vicinae-extensions",
         "vicinaehq": "vicinaehq",
@@ -905,6 +906,26 @@
       "original": {
         "owner": "tinted-theming",
         "repo": "base16-zed",
+        "type": "github"
+      }
+    },
+    "twindesk": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795013972,
+        "narHash": "sha256-riyMEBCkfg3HiRyj4uHbG4qfjM6TivQ62DQLGcojgcs=",
+        "owner": "InukaAsith",
+        "repo": "TwinDesk",
+        "rev": "1114cdfe2d8d8a6cc229036404dcb21a4cb79c0f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "InukaAsith",
+        "repo": "TwinDesk",
         "type": "github"
       }
     },

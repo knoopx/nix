@@ -123,6 +123,30 @@ with lib; {
             default-column-width.proportion = 0.33;
           }
           {
+            # The "Back on desktop" card: linux/hud.js makes it a 460x230
+            # transparent, frameless, click-through Electron window with a small
+            # pill in the middle, so niri's border, shadow and 16px floating
+            # corners only outline the empty space around what is actually
+            # visible. Fixed size is the only handle: Electron reports app-id
+            # "twindesk" and title "TwinDesk" for the main window too, but that
+            # one is resizable and so tiles. Same treatment for TwinDesk's other
+            # fixed-size overlays, which draw their own edges (or none).
+            # open-focused: the HUD asks not to be focusable (focusable: false),
+            # so it should not take the keyboard when it appears.
+            matches = [{ app-id = "twindesk"; is-floating = true; }];
+            border.enable = false;
+            shadow.enable = false;
+            geometry-corner-radius = {
+              top-left = 0.0;
+              top-right = 0.0;
+              bottom-left = 0.0;
+              bottom-right = 0.0;
+            };
+            clip-to-geometry = false;
+            opacity = 1.0;
+            open-focused = false;
+          }
+          {
             matches = [
               { title = "/dev/video0"; }
             ];

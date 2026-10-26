@@ -47,6 +47,9 @@
     waveshare-genui.url = "github:knoopx/waveshare-genui";
     waveshare-genui.inputs.nixpkgs.follows = "nixpkgs";
 
+    twindesk.url = "github:InukaAsith/TwinDesk";
+    twindesk.inputs.nixpkgs.follows = "nixpkgs";
+
     nixos-avf.url = "github:nix-community/nixos-avf";
     nixos-avf.inputs.nixpkgs.follows = "nixpkgs";
 

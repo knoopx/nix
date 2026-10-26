@@ -85,6 +85,8 @@
 
       hotkey-overlay.skip-at-startup = true;
 
+      spawn-at-startup = lib.optionals nixosConfig.services.twindesk.enable [ { command = [ "twindesk" ]; } ];
+
       xwayland-satellite = {
         enable = true;
         path = lib.getExe pkgs.xwayland-satellite;

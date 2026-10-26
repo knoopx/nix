@@ -23,6 +23,10 @@ in {
 
   services.btrfs.autoScrub.enable = lib.mkForce false;
 
+  # No TwinDesk on the recovery stick: it shares nothing while it recovers,
+  # and the Electron app plus its wrappers and v4l2loopback only bloat the ISO.
+  services.twindesk.enable = false;
+
   environment.systemPackages = with pkgs; [
     gparted
   ];
