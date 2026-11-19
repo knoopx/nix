@@ -95,6 +95,16 @@ pkgs.gccStdenv.mkDerivation {
       --replace 'BASALT_BENCH_FIXTURES="''${CMAKE_CURRENT_SOURCE_DIR}/data/bench"' \
                 'BASALT_BENCH_FIXTURES="'"$out/data/bench"'"'
 
+    # The image budget is compiled in: vision::Geometry{}.max_tokens is both smart_resize's
+    # ceiling and the encoder arena (load/vision.cpp takes vis_max_tokens from the same
+    # struct), and no config key, model-file key or env var reaches it. The stock 4096 merged
+    # tokens cap the canvas at 4.19 MP, which shrinks a 3024x1964 phone shot to 2528x1632 and
+    # a 4032x3024 one to 2336x1760. 8192 = 8.39 MP: 3840x2160 then keeps its own pixels and
+    # only the 32-px patch-grid snap is left. The arena doubles with the budget, and the
+    # engine prints its size per ENC request.
+    substituteInPlace include/basalt/vision/preprocess.hpp \
+      --replace 'int max_tokens = 4096;' 'int max_tokens = 8192;'
+
     runHook postPatch
   '';
 

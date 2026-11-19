@@ -141,6 +141,7 @@ with lib; let
       baseDelayMs = 2500;
     };
     theme = "nix-defaults";
+    images = { autoResize = false; };
   };
 
   settingsJsonText = builtins.toJSON settingsJson;
@@ -157,6 +158,7 @@ with lib; let
     ".retry.maxRetries = 10"
     ".retry.baseDelayMs = 2500"
     ".theme = ${builtins.toJSON "nix-defaults"}"
+    ".images.autoResize = false"
   ];
 
   # MCP servers come from nixos/defaults/mcp.nix (defaults.mcp.servers);
