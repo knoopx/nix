@@ -43,6 +43,7 @@ in
   };
 
   defaults.display.idleTimeout = lib.mkForce (15 * 60);
+  defaults.bluetooth = lib.mkForce true;
 
   home-manager.users.${config.defaults.username} = {
     imports = [ ../../home/${config.defaults.username}.nix ] ++ (listNixModulesRecusive ./home-manager);

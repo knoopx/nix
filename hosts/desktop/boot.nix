@@ -6,6 +6,7 @@
 
     extraModprobeConfig = ''
       options snd_hda_intel enable=0
+      options mt7925e disable_aspm=N
     '';
 
     initrd.availableKernelModules = [
