@@ -123,6 +123,12 @@ with lib; {
             default-column-width.proportion = 0.33;
           }
           {
+            matches = [
+              { app-id = "net.knoopx.mu"; }
+            ];
+            default-column-width.proportion = 0.33;
+          }
+          {
             # The "Back on desktop" card: linux/hud.js makes it a 460x230
             # transparent, frameless, click-through Electron window with a small
             # pill in the middle, so niri's border, shadow and 16px floating
