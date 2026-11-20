@@ -6,8 +6,8 @@ let
   src = pkgs.fetchFromGitHub {
     owner = "jesdga95";
     repo = "basalt";
-    rev = "899e820af777705cd29b35b1deb8612f24c42c5e";
-    sha256 = "sha256-zhq5VBgPVQ5bg9DCWAxXtQbwW3ls4C8TzGVqyQ/c6yo=";
+    rev = "46bdfe40d43c423ddaed52da3ce65478c5ab70db";
+    sha256 = "sha256-O0hbU5mLo5dHqJnKasVI02vJs5fgdwWzknfN+8TBDHw=";
   };
 
   python = pkgs.python3;
@@ -59,7 +59,7 @@ let
 in
 pkgs.gccStdenv.mkDerivation {
   pname = "basalt";
-  version = "0-unstable-2026-11-18";
+  version = "0-unstable-2026-11-20";
 
   inherit src;
 

@@ -1,16 +1,16 @@
 {pkgs}: let
   pname = "solidcraft";
-  version = "0.44.1";
+  version = "0.45.0";
 
   # Desktop id of the app (renamed from ai.storyteller.solidcraft when the
   # project moved to Tangency Labs); it names the desktop, MIME, AppStream and
   # icon files in the source tree.
   appId = "io.tangencylabs.solidcraft";
 
-  # v0.44.1 release date, used for the AppStream <release date=..> (fixed so
+  # v0.45.0 release date, used for the AppStream <release date=..> (fixed so
   # the result stays reproducible, where upstream's package.sh uses the build
   # date).
-  releaseDate = "2026-11-17";
+  releaseDate = "2026-11-19";
 
   # The app dlopen's its windowing/rendering libraries at runtime: winit opens
   # the window through the Wayland/X11 client libs, wgpu renders through the
@@ -43,10 +43,10 @@ in
       owner = "bherbruck";
       repo = "solidcraft";
       tag = "v${version}";
-      hash = "sha256-8TTxQSwm+aNs/vAhDuQyZImYWLDkrKAEoWTa0bBx3r8=";
+      hash = "sha256-Y21eszk5TuK8JBSH55AccEpAhRtafAj8hCsUrIA0hT4=";
     };
 
-    cargoHash = "sha256-9hbjynTFQZmQQTEZf4ohx7q28yS3sapofmec7EqFyi8=";
+    cargoHash = "sha256-6Y/JL3CcbjSf0eKfdGMp0ab2/Vli4QaKrsz6TSjOjtY=";
 
     # Desktop app + headless CLI (the wasm web runner is excluded). The
     # [patch.crates-io] vendor/ overrides in Cargo.toml resolve inside the
