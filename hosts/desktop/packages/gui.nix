@@ -14,5 +14,6 @@
     zapfast
     # twindesk comes from modules/nixos/services/twindesk.nix, on every host.
     inputs.calc.packages.x86_64-linux.default
+    inputs.sonora.packages.x86_64-linux.default # Sonora music streaming client (github:sonorahq/sonora)
   ];
 }

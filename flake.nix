@@ -50,6 +50,9 @@
     twindesk.url = "github:InukaAsith/TwinDesk";
     twindesk.inputs.nixpkgs.follows = "nixpkgs";
 
+    sonora.url = "github:sonorahq/sonora";
+    sonora.inputs.nixpkgs.follows = "nixpkgs";
+
     nixos-avf.url = "github:nix-community/nixos-avf";
     nixos-avf.inputs.nixpkgs.follows = "nixpkgs";
 
