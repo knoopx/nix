@@ -215,9 +215,9 @@ in
     basalt.engine = {
       "expert-cache" = "auto"; # blobs in VRAM; auto fills what fits after the weights, the session and the reserve.
       "prefill" = "auto"; # prompt chunk; auto takes the largest chunk the expert cache can lend.
-      "resident-experts" = true; # keep the experts the GPU does not hold in page-locked RAM      "vram-reserve-mib" = 1024; # left free on the main card; the floor is 256 (128 on Linux), a value this
-      "vram-reserve-mib" = 1000; # left free on the main card; the floor is 256 (128 on Linux), a value this
-      # "conversation-cache-disk-mib" = 32768; # parked conversations on disk, kept across a model swap.
+      "resident-experts" = true; # keep the experts the GPU does not hold in page-locked RAM
+      "vram-reserve-mib" = 512; # was 1000: every MiB here is taken off the expert cache before the weights load # left free on the main card; the floor is 256 (128 on Linux), a value this
+      "conversation-cache-disk-mib" = 32768; # parked conversations on disk, kept across a model swap.
       "parallel" = 1;
     };
 
