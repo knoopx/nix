@@ -114,7 +114,20 @@
           (final: prev: { projects = inputs.projects.packages.${system}.default; })
           (final: prev: { mu = inputs.mu.packages.${system}.default; })
           (final: prev: { media-viewer = inputs.media-viewer.packages.${system}.default; })
-          (final: prev: { opensnitch-ui-gtk4 = inputs.opensnitch-ui-gtk4.packages.${system}.default; })
+          # The prompt's own tests present real GTK windows. The build sandbox
+          # has no display, and `gtk::init` only reports that to the first test
+          # that asks: GTK flags itself initialized before it looks for a
+          # display, so every later call answers Ok with none behind it, and the
+          # window test draws on a NULL display and kills the test binary with
+          # SIGSEGV. `cargo test` still runs in the dev shell, where there is a
+          # display to check against.
+          (
+            final: prev: {
+              opensnitch-ui-gtk4 = inputs.opensnitch-ui-gtk4.packages.${system}.default.overrideAttrs (
+                final: prev: { dontCargoCheck = true; }
+              );
+            }
+          )
           (
             final: prev:
               haumea.lib.load {
