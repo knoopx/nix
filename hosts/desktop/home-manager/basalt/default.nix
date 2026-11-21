@@ -46,7 +46,7 @@ let
       contextWindow = lib.mkOption {
         type = lib.types.int;
         default = 262144;
-        description = "Context window in tokens; keep it at the entry's max-context.";
+        description = "Context in tokens: pi gets it as contextWindow and the config file gets it as this model's max-context, derived from here.";
       };
       maxTokens = lib.mkOption { type = lib.types.int; default = 32768; description = "Largest output pi asks for."; };
       toolCall = lib.mkOption { type = lib.types.bool; default = true; description = "Serves tool calls."; };
@@ -164,9 +164,8 @@ in
         entry = {
           gpu = "0"; # the cards as nvidia-smi numbers them; the first is the main card, "auto" every Blackwell card.
           kv = "int8"; # fp16 | int8 | q4_0 | k8v4; int8 halves the VRAM the cache takes (Flash-Next only).
-          max-context = 262144; # tokens; above 32768 the KV cache is elastic (grows from a 32768-cell floor).
           vision = "dynamic"; # off | dynamic | cpu | a GPU number (sidecar always on that card).
-          idle-sleep = 300; # free the VRAM after this many idle seconds; the next request wakes it in seconds.
+          idle-unload = 300; # the engine process ends; VRAM and its page-locked experts return to the OS
         };
       }
 
@@ -230,6 +229,7 @@ in
         (model: {
           model = "${config.xdg.dataHome}/basalt/models/${model.artifact}";
           alias = model.name;
+          "max-context" = model.contextWindow;
         } // model.entry)
         config.basalt.models;
 
