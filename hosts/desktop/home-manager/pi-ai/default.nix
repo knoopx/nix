@@ -93,33 +93,35 @@ with lib; let
   # alias, and asking for another model waits through a swap.
   localModels = config.basalt.models;
 
-  models = map (localModel: {
-    id = localModel.id;
-    name = localModel.name;
-    family = localModel.family;
-    tool_call = localModel.toolCall;
-    reasoning = localModel.reasoning;
-    attachment = elem "image" localModel.inputTypes;
-    input = localModel.inputTypes;
-    output = localModel.outputTypes;
-    open_weights = localModel.openWeights;
-    release_date = localModel.releaseDate;
-    last_updated = localModel.lastUpdated;
-    cost = {
-      input = localModel.costInput;
-      output = localModel.costOutput;
-      cacheRead = localModel.costCacheRead;
-      cacheWrite = localModel.costCacheWrite;
-    };
-    contextWindow = localModel.contextWindow;
-    maxTokens = localModel.maxTokens;
-    compat = {
-      supportsDeveloperRole = localModel.compatSupportsDeveloperRole;
-      maxTokensField = localModel.compatMaxTokensField;
-    };
-  } // optionalAttrs (localModel.thinkingLevelMap != { }) {
-    thinkingLevelMap = localModel.thinkingLevelMap;
-  }) localModels;
+  models = map
+    (localModel: {
+      id = localModel.id;
+      name = localModel.name;
+      family = localModel.family;
+      tool_call = localModel.toolCall;
+      reasoning = localModel.reasoning;
+      attachment = elem "image" localModel.inputTypes;
+      input = localModel.inputTypes;
+      output = localModel.outputTypes;
+      open_weights = localModel.openWeights;
+      release_date = localModel.releaseDate;
+      last_updated = localModel.lastUpdated;
+      cost = {
+        input = localModel.costInput;
+        output = localModel.costOutput;
+        cacheRead = localModel.costCacheRead;
+        cacheWrite = localModel.costCacheWrite;
+      };
+      contextSize = localModel.contextWindow;
+      maxTokens = localModel.maxTokens;
+      compat = {
+        supportsDeveloperRole = localModel.compatSupportsDeveloperRole;
+        maxTokensField = localModel.compatMaxTokensField;
+      };
+    } // optionalAttrs (localModel.thinkingLevelMap != { }) {
+      thinkingLevelMap = localModel.thinkingLevelMap;
+    })
+    localModels;
 
   # Cloud model identifiers for settings.json enabledModels.
   cloudModels = [ "deepseek/deepseek-v4.1-flash" ]; # 0.035 / $0.29 per 1M
