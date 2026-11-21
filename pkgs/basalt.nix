@@ -6,8 +6,8 @@ let
   src = pkgs.fetchFromGitHub {
     owner = "jesdga95";
     repo = "basalt";
-    rev = "46bdfe40d43c423ddaed52da3ce65478c5ab70db";
-    sha256 = "sha256-O0hbU5mLo5dHqJnKasVI02vJs5fgdwWzknfN+8TBDHw=";
+    rev = "dc1b6cf34d74e0fd0074bbf96ea676e3042f5e20";
+    sha256 = "sha256-npej169V1QgOrwY4CL65uVUNuPy+7Vemp/wVqYZHiM8=";
   };
 
   python = pkgs.python3;
