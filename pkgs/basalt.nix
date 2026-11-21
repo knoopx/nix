@@ -53,8 +53,8 @@ let
   serverPython = python.withPackages (ps: deps ++ [ serve ]);
 
   cmakeFlags = [
-
     "-DCMAKE_CUDA_ARCHITECTURES=120"
+    "-DBASALT_MODELS=qwen4exp;qwen35;qwen35moe;inkling2"
   ];
 in
 pkgs.gccStdenv.mkDerivation {
