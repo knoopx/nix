@@ -168,16 +168,57 @@ in
           idle-unload = 300; # the engine process ends; VRAM and its page-locked experts return to the OS
         };
       }
-
-
       {
-        id = "Swift-1.5-Qwen3.8-27B-NVFP4";
-        name = "Swift-1.5-Qwen3.8-27B-NVFP4";
-        artifact = "Swift-1.5-Qwen3.8-27B-NVFP4.basalt";
-        family = "qwen3.8";
-        releaseDate = "2026-11-16";
-        lastUpdated = "2026-11-16";
-        contextWindow = 262144 / 2;
+        # Thinking Machines Labs Inkling 2 Mini, the official pack (Hugging Face
+        # jesdga/Inkling-2-Mini-Basalt, 19.7 GB): 24 layers visited 48 times a token, 128
+        # routed experts a layer (top 8), sliding-window and full attention, one card.
+        # The engine needs basalt 0.5.5 or newer for the inkling2 architecture.
+        id = "Inkling-2-Mini";
+        name = "Inkling-2-Mini";
+        artifact = "Inkling-2-Mini-NVFP4-q8.basalt";
+        family = "inkling2";
+        releaseDate = "2026-11-20";
+        lastUpdated = "2026-11-21";
+        contextWindow = 262144; # at 1048576 the engine sends 2567 of 3072 experts (12.57 GiB) to RAM as a conversation grows
+        maxTokens = 32768;
+        toolCall = true;
+        reasoning = true; # at effort none the model still writes a short thinking block, so keep room
+        inputTypes = [ "text" "image" ];
+        outputTypes = [ "text" ];
+        openWeights = true; # Apache-2.0
+        costInput = 0.0;
+        costOutput = 0.0;
+        costCacheRead = 0.0;
+        costCacheWrite = 0.0;
+        compatSupportsDeveloperRole = true;
+        compatMaxTokensField = "max_tokens";
+        # every level the template names is on offer: none, minimal, low, medium, high, xhigh, max.
+        thinkingLevelMap = {
+          off = "none";
+          minimal = "minimal";
+          low = "low";
+          medium = "medium";
+          high = "high";
+          xhigh = "xhigh";
+          max = "max";
+        };
+
+        entry = {
+          gpu = "0";
+          kv = "fp8";
+          vision = "dynamic";
+          idle-unload = 300; # the engine process ends; VRAM and its page-locked experts return to the OS
+        };
+      }
+      {
+        # the new file, 2026-11-30 - mirrors the Inkling 2 Mini entry
+        id = "Caveling-2-Mini-NVFP4-MX8";
+        name = "Caveling-2-Mini-NVFP4-MX8";
+        artifact = "Caveling-2-Mini-NVFP4-MX8.basalt";
+        family = "inkling2";
+        releaseDate = "2026-11-30"; # file mtime
+        lastUpdated = "2026-11-30"; # file mtime
+        contextWindow = 262144;
         maxTokens = 32768;
         toolCall = true;
         reasoning = true;
@@ -190,25 +231,22 @@ in
         costCacheWrite = 0.0;
         compatSupportsDeveloperRole = true;
         compatMaxTokensField = "max_tokens";
+        # every level the template names is on offer (same as Inkling)
         thinkingLevelMap = {
-          off = null;
-          minimal = null;
+          off = "none";
+          minimal = "minimal";
           low = "low";
           medium = "medium";
-          high = null;
+          high = "high";
           xhigh = "xhigh";
-          max = null;
+          max = "max";
         };
-
         entry = {
-          gpu = "0"; # one card holds the whole dense model; a second Blackwell card would be the prompt line.
-          kv = "int8"; # fp16 | int8; int8 is the only format whose cache reaches the model's 262144 on a 32 GB card.
-          max-context = 262144 / 2; # tokens; above 32768 the KV cache is elastic (grows from a 32768-cell floor).
-          vision = "dynamic"; # the checkpoint's BF16 Qwen3-VL tower, loaded to the card per request.
-          idle-sleep = 300;
+          gpu = "0"; # one card; no kv line - the engine default applies
+          vision = "dynamic";
+          idle-unload = 300; # the engine process ends; VRAM and page-locked experts return to the OS
         };
       }
-
     ];
 
 
