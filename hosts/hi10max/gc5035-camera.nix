@@ -29,6 +29,17 @@ let
   fetchurl = pkgs.fetchurl;
   stdenv = pkgs.stdenv;
 
+  # kbuild's flags for external module builds, from kernelPackages: the
+  # toolchain overrides plus the cmd_sign override that signs modules with
+  # kmodigest. That signing step writes a <module>.ko.cer next to every
+  # installed module, which the kernel-modules aggregator concatenates into
+  # modules.cer; without it the merged modules tree fails to build with
+  #   cat: updates/intel_skl_int3472_discrete.ko.cer: No such file or directory
+  # nixpkgs module packages receive these through makeFlags; here they go
+  # into hand-written shell phases, so they are escaped: the cmd_sign value
+  # carries make syntax ($(space)$@) the shell must not expand.
+  kbuildFlags = lib.concatStringsSep " " (map lib.escapeShellArg kernel.kernelModuleMakeFlags);
+
   # The GC5035 sensor driver (intel/ipu6-drivers, pinned).
   gc5035Src = fetchurl {
     url = "https://raw.githubusercontent.com/intel/ipu6-drivers/51fe72485032c779a261430a8100eaad5d8696b8/drivers/media/i2c/gc5035.c";
@@ -239,12 +250,14 @@ stdenv.mkDerivation (finalAttrs: {
     patch -p1 -i patches/0007-int3472-force-24mhz-mclk-gc5035.patch
   '';
 
-  # The out-of-tree Makefile drives the kernel kbuild directly.
+  # The out-of-tree Makefile drives the kernel kbuild directly; its $(MAKE)
+  # invocation inherits these command-line variables.
   buildPhase = ''
     runHook preBuild
     make -f Makefile \
       KERNELRELEASE=${kernel.kernel.modDirVersion} \
       KERNEL_BUILD=${kernel.kernel.dev}/lib/modules/${kernel.kernel.modDirVersion}/build \
+      ${kbuildFlags} \
       all
     runHook postBuild
   '';
@@ -256,7 +269,7 @@ stdenv.mkDerivation (finalAttrs: {
   installPhase = ''
     runHook preInstall
     make -C ${kernel.kernel.dev}/lib/modules/${kernel.kernel.modDirVersion}/build \
-      M="$(pwd)" INSTALL_MOD_PATH="$out" modules_install
+      M="$(pwd)" INSTALL_MOD_PATH="$out" ${kbuildFlags} modules_install
     runHook postInstall
   '';
 
