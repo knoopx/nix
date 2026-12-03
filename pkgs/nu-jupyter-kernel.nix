@@ -1,18 +1,18 @@
 {pkgs}: let
   pname = "nu-jupyter-kernel";
-  version = "0.1.15+0.111.0";
+  version = "0.1.16+0.117.0";
 
   src = pkgs.fetchFromGitHub {
     owner = "cptpiepmatz";
     repo = "nu-jupyter-kernel";
     rev = "nu-jupyter-kernel/v${version}";
-    hash = "sha256-hBMmIJYRUs5fDPLYxVhfpiQHShZV4uj/o+DRuQsCIjk=";
+    hash = "sha256-jHMHJBRVBfJHGwwve1an8CsDy0YJb+PIi673sDDcJ98=";
   };
 in
   pkgs.rustPlatform.buildRustPackage {
     inherit pname version src;
 
-    cargoHash = "sha256-GLCK345ADX0YRBpdy0FLonow/9CM2/g/fIJO/lOX3r8=";
+    cargoHash = "sha256-D7dD3YIY/+WrejQhzJ87M7Ex6yR4lzak72lIDSzC7fc=";
 
     nativeBuildInputs = [pkgs.pkg-config];
 

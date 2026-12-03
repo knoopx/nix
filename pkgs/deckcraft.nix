@@ -1,7 +1,7 @@
 { pkgs }:
 let
   pname = "deckcraft";
-  version = "0.18.1";
+  version = "0.20.0";
   # NVIDIA Vulkan ICD (share/vulkan/icd.d/nvidia_icd.json + lib/libGLX_nvidia.so.0).
   # In current nixpkgs the driver lives under linuxPackages, and its src is
   # gated on acceptLicense (the repo config only sets allowUnfree).
@@ -34,10 +34,10 @@ pkgs.rustPlatform.buildRustPackage (finalAttrs: {
     owner = "storytold";
     repo = "deckcraft";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-nNoZvhnGEFNmh780GtHoQ4jczs65laFRq7+bF4akXTg=";
+    hash = "sha256-VnxdvFL2BnUz8tuuaynazPCet/RxPgy+uAv4kXY5AGk=";
   };
 
-  cargoHash = "sha256-IReMe4glJWfNEoLYLcL1GiahvjUSM60oEV576ATNII0=";
+  cargoHash = "sha256-JpncnX153QBLRVOLgAA0dhv20Xtju5SVFFCi1pxdBRw=";
 
   # Build only the native apps; skip xtask.
   cargoBuildFlags = [

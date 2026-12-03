@@ -1,7 +1,7 @@
 { pkgs }:
 let
   pname = "gridcraft";
-  version = "0.19.1";
+  version = "0.20.0";
   # NVIDIA Vulkan ICD (share/vulkan/icd.d/nvidia_icd.json + lib/libGLX_nvidia.so.0).
   # In current nixpkgs the driver lives under linuxPackages, and its src is
   # gated on acceptLicense (the repo config only sets allowUnfree).
@@ -34,10 +34,10 @@ pkgs.rustPlatform.buildRustPackage (finalAttrs: {
     owner = "storytold";
     repo = "gridcraft";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-/dkhjj+BcL/+b/psYpRdO/vEG0zpiAt5fpIqkG7WLMw=";
+    hash = "sha256-rNTqRih+U5uqQX71btA+6i3mD0lDBv5WS8zBfq7VYXw=";
   };
 
-  cargoHash = "sha256-vkNDu60fJy9GOqQSqZItees+XOmta1qB5x5ibm8nBuM=";
+  cargoHash = "sha256-MY7wXgsN56KZfD17jvzUGlhUirce83R1KZp/VmsyOoo=";
 
   # Build only the native apps; skip xtask.
   cargoBuildFlags = [

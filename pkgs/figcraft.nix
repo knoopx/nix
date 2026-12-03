@@ -1,7 +1,7 @@
 { pkgs }:
 let
   pname = "figcraft";
-  version = "0.18.1";
+  version = "0.19.0";
   # NVIDIA Vulkan ICD (share/vulkan/icd.d/nvidia_icd.json + lib/libGLX_nvidia.so.0).
   # In current nixpkgs the driver lives under linuxPackages, and its src is
   # gated on acceptLicense (the repo config only sets allowUnfree).
@@ -34,10 +34,10 @@ pkgs.rustPlatform.buildRustPackage (finalAttrs: {
     owner = "storytold";
     repo = "figcraft";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-L2mSlcFhvTcJMY2t+WIk+mIJfks6Kr9Sgvz0oHecsK8=";
+    hash = "sha256-VGO31QeDXRy37VcG1HPifvA7iBVHWqb6zntTrBRRgGg=";
   };
 
-  cargoHash = "sha256-GVTt+0fo+TfJMlnP5MbdayGN5GLgr0BipZV9LNiB3yI=";
+  cargoHash = "sha256-yFTb7j6Lux8jXE2ZEDvYqT3TmeIIUdoix9h+4l9Wbew=";
 
   # Build only the native apps; skip xtask, the web build, and the server.
   cargoBuildFlags = [

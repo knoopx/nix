@@ -1,14 +1,14 @@
 {pkgs, ...}: let
   inherit (pkgs) lib fetchurl appimageTools makeWrapper;
   pname = "romie";
-  version = "0.9.0-rc.2";
+  version = "0.9.0-rc.4";
 in
   appimageTools.wrapType2 {
     inherit pname version;
 
     src = fetchurl {
       url = "https://github.com/JZimz/romie/releases/download/v${version}/ROMie-${version}-x64.AppImage";
-      hash = "sha256-5PYuryRgJM29Op2WNZs5krhGPe4y6HCeqYPO6se3VkQ=";
+      hash = "sha256-M2NiWaXoHLR1+aJS7dHjNpm52oZD3NuLxyDIKbQ4PDw=";
     };
 
     extraInstallCommands = let
@@ -16,7 +16,7 @@ in
         inherit pname version;
         src = fetchurl {
           url = "https://github.com/JZimz/romie/releases/download/v${version}/ROMie-${version}-x64.AppImage";
-          hash = "sha256-5PYuryRgJM29Op2WNZs5krhGPe4y6HCeqYPO6se3VkQ=";
+          hash = "sha256-M2NiWaXoHLR1+aJS7dHjNpm52oZD3NuLxyDIKbQ4PDw=";
         };
       };
     in ''
