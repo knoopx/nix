@@ -93,6 +93,15 @@ with lib; let
   # alias, and asking for another model waits through a swap.
   localModels = config.basalt.models;
 
+  # pi takes a fixed set of keys from models.json and drops the rest (verified
+  # against pi 1.7.0's ModelRuntime: its model record carries only api, baseUrl,
+  # compat, contextWindow, cost, headers, id, input, inputLimits, maxTokens, name,
+  # promptCache, provider, reasoning, samplingParams*, thinkingLevelMap). So the
+  # context limit must be spelled contextWindow - a misspelt key is ignored and pi
+  # falls back to its 128000 default, silently budgeting half the served window.
+  # family, tool_call, attachment, output, open_weights, release_date and
+  # last_updated are pi's catalog spellings: inert here, kept for whoever reads the
+  # generated file by hand.
   models = map
     (localModel: {
       id = localModel.id;
@@ -112,7 +121,7 @@ with lib; let
         cacheRead = localModel.costCacheRead;
         cacheWrite = localModel.costCacheWrite;
       };
-      contextSize = localModel.contextWindow;
+      contextWindow = localModel.contextWindow;
       maxTokens = localModel.maxTokens;
       compat = {
         supportsDeveloperRole = localModel.compatSupportsDeveloperRole;

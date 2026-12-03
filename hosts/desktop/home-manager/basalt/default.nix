@@ -115,9 +115,12 @@ in
       default = { };
       description = ''
         The config file's shared engine block: flags for every model that takes them.
-        A flag a model does not have is left out for it and named on its start line,
-        so a key here must exist on every served model; a value a model refuses stops
-        the start.
+        Per upstream's checks at start: a flag the engine knows but this model does not
+        take is left out for it and named on a start line; an unknown name stops the
+        start, and so does a value a model refuses. So every key here must be a real
+        engine flag - there is no "parallel", the slot knob is the entry option
+        "max-running" - and a flag only one model has (resident-experts, prefill: all
+        Flash-Next only) belongs in that model's own entry.
       '';
     };
   };
@@ -163,66 +166,45 @@ in
 
         entry = {
           gpu = "0"; # the cards as nvidia-smi numbers them; the first is the main card, "auto" every Blackwell card.
-          kv = "int8"; # fp16 | int8 | q4_0 | k8v4; int8 halves the VRAM the cache takes (Flash-Next only).
+          kv = "int8"; # fp16 | int8 | q4_0 | k8v4 | k8v5; int8 halves the VRAM the cache takes and keeps the shared-window attention kernel the parallel slots run through (the 4-bit and k8v formats have none and just take turns on one stream).
           vision = "dynamic"; # off | dynamic | cpu | a GPU number (sidecar always on that card).
           idle-unload = 300; # the engine process ends; VRAM and its page-locked experts return to the OS
+          "prefill" = "auto"; # prompt chunk, auto = the largest the expert cache can lend. Flash-Next only, so it lives here, not in the shared engine block.
+          "resident-experts" = true; # the experts the card does not hold, in page-locked RAM. Flash-Next only.
+          # max-running (1..64) stays unset on purpose: above a 32,768 context the elastic KV
+          # already serves several requests at once with no setting, and this key only caps them.
         };
       }
       {
-        # Thinking Machines Labs Inkling 2 Mini, the official pack (Hugging Face
-        # jesdga/Inkling-2-Mini-Basalt, 19.7 GB): 24 layers visited 48 times a token, 128
-        # routed experts a layer (top 8), sliding-window and full attention, one card.
-        # The engine needs basalt 0.5.5 or newer for the inkling2 architecture.
-        id = "Inkling-2-Mini";
-        name = "Inkling-2-Mini";
-        artifact = "Inkling-2-Mini-NVFP4-q8.basalt";
-        family = "inkling2";
-        releaseDate = "2026-11-20";
-        lastUpdated = "2026-11-21";
-        contextWindow = 262144; # at 1048576 the engine sends 2567 of 3072 experts (12.57 GiB) to RAM as a conversation grows
+        # Qwen's first open Qwen4 (Hugging Face Qwen/Qwen4-35B-A3B, 2026-12-03, Apache-2.0): 35B,
+        # 3B active, on qwen4exp - the architecture the Flash-Next pack runs: 40 layers (30 gated
+        # delta-net, 10 Qwen sparse attention with an indexer), 256 routed experts a layer (top 8)
+        # plus one shared, native context 1048576. Upstream publishes no pack for this one: the file
+        # is a local tools/convert/convert.py run on Qwen's BF16 checkpoint (experts NVFP4, dense
+        # projections Q6_K/Q8_0, n-gram table Q8_0) with RadixArk's DFlash 2 block drafter attached
+        # as its dflash2 section, which the engine drafts with on one card instead of the pack's MTP.
+        # RadixArk's NVFP4 checkpoint converts with the same command and its calibrated expert scales
+        # score closer to BF16, so take it if the pack is ever rebuilt. 46.2 GB on one card: 16.9 GiB
+        # of experts, which a 32 GB card holds all of, and 23.1 GiB of GGUF, mostly the 21.7 GiB
+        # n-gram table the engine reads off the SSD row by row (its default --ple-io direct). The
+        # expert profile for this shape (data/profiles/qwen4exp-40x256.prof) ships with the engine.
+        # Upstream's figures are an RTX 5090, int8 KV, --max-context 262144, one request at a
+        # time: 500 tok/s on a conversation, 1,028 on structured output, 16.4k reading a prompt,
+        # against this card's ~170 and 2.5k on the Flash-Next pack above. Parallel work pays here:
+        # the same card totals 417 / 924 / 1,278 tok/s at 1 / 8 / 32 requests at once, so several
+        # agents share the pack instead of queueing behind one another. It needs no setting: the
+        # model makes up to 64 slots from its KV pool, and max-running only caps them.
+        id = "Qwen4-35B-A3B";
+        name = "Qwen4-35B-A3B";
+        artifact = "Qwen4-35B-A3B-NVFP4.basalt";
+        family = "qwen4";
+        releaseDate = "2026-12-03";
+        lastUpdated = "2026-12-05"; # the converted file's date
+        contextWindow = 1048576; # the pack's native window: the guide takes max-context up to 1,048,576 with int8 KV, and every slot reaches the whole context. The KV cache grows with it, so the start log's KV pool line says how many slots that width leaves beside one long conversation.
         maxTokens = 32768;
-        toolCall = true;
-        reasoning = true; # at effort none the model still writes a short thinking block, so keep room
-        inputTypes = [ "text" "image" ];
-        outputTypes = [ "text" ];
-        openWeights = true; # Apache-2.0
-        costInput = 0.0;
-        costOutput = 0.0;
-        costCacheRead = 0.0;
-        costCacheWrite = 0.0;
-        compatSupportsDeveloperRole = true;
-        compatMaxTokensField = "max_tokens";
-        # every level the template names is on offer: none, minimal, low, medium, high, xhigh, max.
-        thinkingLevelMap = {
-          off = "none";
-          minimal = "minimal";
-          low = "low";
-          medium = "medium";
-          high = "high";
-          xhigh = "xhigh";
-          max = "max";
-        };
-
-        entry = {
-          gpu = "0";
-          kv = "fp8";
-          vision = "dynamic";
-          idle-unload = 300; # the engine process ends; VRAM and its page-locked experts return to the OS
-        };
-      }
-      {
-        # the new file, 2026-11-30 - mirrors the Inkling 2 Mini entry
-        id = "Caveling-2-Mini-NVFP4-MX8";
-        name = "Caveling-2-Mini-NVFP4-MX8";
-        artifact = "Caveling-2-Mini-NVFP4-MX8.basalt";
-        family = "inkling2";
-        releaseDate = "2026-11-30"; # file mtime
-        lastUpdated = "2026-11-30"; # file mtime
-        contextWindow = 262144;
-        maxTokens = 32768;
-        toolCall = true;
+        toolCall = true; # <tool_call> calls, read by the Qwen4 dialect (serve/models/qwen4.py)
         reasoning = true;
-        inputTypes = [ "text" "image" ];
+        inputTypes = [ "text" "image" ]; # the pack also reads video, with FFmpeg on the machine
         outputTypes = [ "text" ];
         openWeights = true;
         costInput = 0.0;
@@ -231,32 +213,34 @@ in
         costCacheWrite = 0.0;
         compatSupportsDeveloperRole = true;
         compatMaxTokensField = "max_tokens";
-        # every level the template names is on offer (same as Inkling)
         thinkingLevelMap = {
-          off = "none";
-          minimal = "minimal";
+          off = null;
+          minimal = null;
           low = "low";
-          medium = "medium";
-          high = "high";
+          medium = "medium"; # the Qwen4 encoder has no medium: it takes high, its default
+          high = null;
           xhigh = "xhigh";
-          max = "max";
+          max = null;
         };
+
         entry = {
-          gpu = "0"; # one card; no kv line - the engine default applies
-          vision = "dynamic";
-          idle-unload = 300; # the engine process ends; VRAM and page-locked experts return to the OS
+          gpu = "0"; # one card: the drafter it carries runs with no layer split, and 32 GB holds its experts
+          kv = "int8"; # fp16 (the engine's default) or int8; the guide recommends int8 at this width
+          vision = "dynamic"; # the encoder borrows expert-cache slots, so it holds no VRAM between images
+          idle-unload = 300; # 46 GB: the card and the page-locked experts are better free between models
         };
       }
     ];
 
 
+    # Only keys that are real engine flags and that every served model takes. An unknown
+    # name in this block stops the start for every model, so "parallel" is gone: the engine
+    # has no --parallel, and the slot knob is the entry option "max-running", whose default
+    # is already the model's most slots (64), i.e. parallel work with nothing set.
     basalt.engine = {
       "expert-cache" = "auto"; # blobs in VRAM; auto fills what fits after the weights, the session and the reserve.
-      "prefill" = "auto"; # prompt chunk; auto takes the largest chunk the expert cache can lend.
-      "resident-experts" = true; # keep the experts the GPU does not hold in page-locked RAM
-      "vram-reserve-mib" = 512; # was 1000: every MiB here is taken off the expert cache before the weights load # left free on the main card; the floor is 256 (128 on Linux), a value this
+      "vram-reserve-mib" = 700; # upstream's default and the figure in its one-GPU-32GB example: VRAM kept free on the main card for graphs, scratch and the head. The floor is 128 on Linux (below it the driver pages GPU memory) and the kernels raise it to at least 320 from four slots up; 512 was neither the default nor a measured need, and every MiB here comes off the expert cache - so set the docs' 700 and let expert-cache auto take the rest.
       "conversation-cache-disk-mib" = 32768; # parked conversations on disk, kept across a model swap.
-      "parallel" = 1;
     };
 
 
@@ -274,7 +258,11 @@ in
       engine = config.basalt.engine;
 
       server = {
-        host = "127.0.0.1";
+        # 0.0.0.0: reachable from the other tailnet devices (desktop.tail7abf.ts.net:5090,
+        # 100.72.215.35:5090) as well as this machine, so pi's localhost baseUrl keeps working.
+        # The wildcard also serves the LAN (192.168.2.36:5090) with no key: pass
+        # --api-key-file in the service argv to gate it, and --allowed-host for the MagicDNS name.
+        host = "0.0.0.0";
         port = 5090;
       };
     };

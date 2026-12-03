@@ -308,11 +308,11 @@
       },
       "locked": {
         "dir": "pkgs/firefox-addons",
-        "lastModified": 1796270584,
-        "narHash": "sha256-RA7RHfP8ja3IXoPZqt4MI8MBY8jnkEMvN1SLZszp/nc=",
+        "lastModified": 1796443352,
+        "narHash": "sha256-9Pxc5NyEwBjXO5BXDcs5V1AFUTEvvin6aBBtkJRrwdU=",
         "owner": "rycee",
         "repo": "nur-expressions",
-        "rev": "04184c23a68bba6004113ae0a0cf54b98c9e9b4e",
+        "rev": "5ef15a29e9ab208a86dfd9256c16304022bf7de9",
         "type": "gitlab"
       },
       "original": {
@@ -421,11 +421,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796271879,
-        "narHash": "sha256-6Z1TGu7XPMSZEXnRZM9VyoWw6y3qiJp6RNUXbZVXj48=",
+        "lastModified": 1796442876,
+        "narHash": "sha256-VjVgiw06w0p7noFCoSdJb61D+RtM8mHN+z3WCBzjlGA=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "2804134ce5809d705ea299e4f98ad4552b065788",
+        "rev": "40c962e04f1b4b9cc9d3c2cbffd353671569e064",
         "type": "github"
       },
       "original": {
@@ -847,11 +847,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1796294409,
-        "narHash": "sha256-H4FhsqnKeH2RlQwryQvx1YiEzmjym8/ZiDmubYBHBcI=",
+        "lastModified": 1796460553,
+        "narHash": "sha256-uEZuR874K5HZdk4EsYekg4S1StyXDNoBnJYK3Shr3/w=",
         "owner": "sonorahq",
         "repo": "sonora",
-        "rev": "f2a9586e9fe7f20da144eee7b4721ebb1767cfaa",
+        "rev": "b23373c0aa4014e8d449e69830f9925098067516",
         "type": "github"
       },
       "original": {
@@ -902,11 +902,11 @@
         "tinted-zed": "tinted-zed"
       },
       "locked": {
-        "lastModified": 1795894783,
-        "narHash": "sha256-Mv2wmGmur+kkEF3WdSfqrwrraAbRTnYjMPKVoWHpLd8=",
+        "lastModified": 1796333424,
+        "narHash": "sha256-EL5vU9eD5SHjqjgd7XnTiAUGw2YQWBXVftq3Q709tFw=",
         "owner": "nix-community",
         "repo": "stylix",
-        "rev": "3482216365d1a373c31b5d500a8671ff78f66a10",
+        "rev": "2cb86ec704362b44bac4e3659af05f0b7c875217",
         "type": "github"
       },
       "original": {
@@ -1017,11 +1017,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796259928,
-        "narHash": "sha256-Acs9CsixqVVeTvqTmZqplo/o/zsIbd0Lviadtr/x9Qs=",
+        "lastModified": 1796348933,
+        "narHash": "sha256-rWXK9X4dkE8EJ5+VMwHGCp035wM5oYhDUgHxmcEigo4=",
         "owner": "InukaAsith",
         "repo": "TwinDesk",
-        "rev": "b0c41dab5b40b3bd3001ff83aae160d8162e0b8b",
+        "rev": "366c5ae12c1f9bdb97a5222501fb120a95c4c86d",
         "type": "github"
       },
       "original": {

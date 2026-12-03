@@ -6,8 +6,8 @@ let
   src = pkgs.fetchFromGitHub {
     owner = "jesdga95";
     repo = "basalt";
-    rev = "dc1b6cf34d74e0fd0074bbf96ea676e3042f5e20";
-    sha256 = "sha256-npej169V1QgOrwY4CL65uVUNuPy+7Vemp/wVqYZHiM8=";
+    rev = "8529ada96fd71836c6a5958c328819d65d02f86f";
+    sha256 = "sha256-kpKsmKDjO53nVWEJ2qFfyDkY0d9WK2wSzEg7OLw5KnE=";
   };
 
   python = pkgs.python3;
@@ -57,9 +57,19 @@ let
     "-DBASALT_MODELS=qwen4exp;qwen35;qwen35moe;inkling2"
   ];
 in
-pkgs.gccStdenv.mkDerivation {
+# `cuda.backendStdenv`, not `pkgs.gccStdenv`: nvcc is wrapped with the GCC this CUDA
+  # version supports (15.3 for 13.2), and CMake adds that host compiler's implicit link
+  # directories (`-L .../gcc-15.3.0-lib/lib`) to every target that links a CUDA library.
+  # Under gccStdenv those `-L` paths precede the compiler's own, so `-lstdc++` resolves to
+  # GCC 15's libstdc++ while the C++ objects come from GCC 16's headers: `basalt-gguf` and
+  # `bin/basalt` then fail to link over `std::__detail::__wait_impl`/`__notify_one_impl`
+  # (GLIBCXX_3.4.35, reached from `<semaphore>` in kernels/cpu/pool.hpp). The backend stdenv
+  # is the same 15.3 nvcc already uses as its host compiler, so one libstdc++ is used for
+  # headers, objects and links — the fix nixpkgs applies to every CUDA C++ package
+  # (llama.cpp, ctranslate2, faiss): "cuda imposes an upper bound on the gcc version".
+cuda.backendStdenv.mkDerivation {
   pname = "basalt";
-  version = "0-unstable-2026-11-20";
+  version = "0-unstable-2026-12-02";
 
   inherit src;
 
