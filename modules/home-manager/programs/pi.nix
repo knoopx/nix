@@ -88,10 +88,12 @@ with lib; let
     };
   };
 
-  # Every model basalt serves (desktop is the only GPU host). The router loads one
-  # at a time, so a request's model id picks the entry: pi's id equals the model's
-  # alias, and asking for another model waits through a swap.
-  localModels = config.basalt.models;
+  # Every default model, as declared in defaults.models: the list is evaluated on every
+  # host, not just the one that serves it, so this config works everywhere. desktop is
+  # the only GPU host and basalt serves them all. The router loads one at a time, so a
+  # request's model id picks the entry: pi's id equals the model's alias, and asking for
+  # another model waits through a swap.
+  localModels = nixosConfig.defaults.models;
 
   # pi takes a fixed set of keys from models.json and drops the rest (verified
   # against pi 1.7.0's ModelRuntime: its model record carries only api, baseUrl,
@@ -172,52 +174,37 @@ with lib; let
     ".images.autoResize = false"
   ];
 
-  # MCP servers come from nixos/defaults/mcp.nix (defaults.mcp.servers);
-  # shape them into mcp.json entries, dropping unset fields so the file stays
-  # clean (stdio servers: command + args; remote servers: url).
-  mcpServersJson = mapAttrs
-    (_: server:
-      (optionalAttrs (server.command != null) {
-        inherit (server) command args;
-      })
-      // optionalAttrs (server.url != null) {
-        inherit (server) url;
-      }
-      // optionalAttrs (server.description != "") {
-        inherit (server) description;
-      }
-    )
-    nixosConfig.defaults.mcp.servers;
+
 
 in
 {
-  config = {
-    home.file = {
-      ".pi/agent/themes/custom.json".text = builtins.toJSON theme;
-      ".pi/agent/models.json".text = builtins.toJSON {
-        providers = {
-          local = {
-            baseUrl = "http://localhost:5090/v1";
-            apiKey = "nokey";
-            api = "openai-completions";
-            inherit models;
-          };
+  home.file = {
+    ".pi/agent/themes/custom.json".text = builtins.toJSON theme;
+    ".pi/agent/models.json".text = builtins.toJSON {
+      providers = {
+        local = {
+          # desktop is the GPU host, named by tailscale's MagicDNS: this host runs the
+          # engine when it is desktop itself (basalt.enable) and reaches it over the
+          # tailnet from every other machine.
+          baseUrl = "http://desktop:5090/v1";
+          apiKey = "nokey";
+          api = "openai-completions";
+          inherit models;
         };
       };
-      ".pi/agent/mcp.json".text = builtins.toJSON { mcpServers = mcpServersJson; };
     };
-
-    # Seed settings.json on fresh hosts, then merge the managed model-management
-    # fields into it. The file is not home-managed, so user edits are preserved.
-    home.activation.updatePiAiSettings = ''
-      if command -v jq >/dev/null 2>&1; then
-        mkdir -p "$(dirname "${settingsJsonPath}")"
-        if [ ! -f "${settingsJsonPath}" ]; then
-          printf '%s\n' '${settingsJsonText}' > "${settingsJsonPath}"
-        fi
-        jq '${jqFilter}' "${settingsJsonPath}" > "${settingsJsonPath}.tmp" \
-          && mv "${settingsJsonPath}.tmp" "${settingsJsonPath}"
-      fi
-    '';
+    # ".pi/agent/mcp.json".text = builtins.toJSON { mcpServers = mcpServersJson; };
   };
+
+  home.activation.updatePiAiSettings = ''
+    if command -v jq >/dev/null 2>&1; then
+      mkdir -p "$(dirname "${settingsJsonPath}")"
+      if [ ! -f "${settingsJsonPath}" ]; then
+        printf '%s\n' '${settingsJsonText}' > "${settingsJsonPath}"
+      fi
+      jq '${jqFilter}' "${settingsJsonPath}" > "${settingsJsonPath}.tmp" \
+        && mv "${settingsJsonPath}.tmp" "${settingsJsonPath}"
+    fi
+  '';
+
 }
