@@ -7,8 +7,11 @@ with lib; let
   palette = nixosConfig.defaults.colorScheme.palette;
 
   theme = {
-    "$schema" = "https://raw.githubusercontent.com/badlogic/pi-mono/main/packages/coding-agent/theme-schema.json";
+    # The pi repo moved (badlogic/pi-mono -> earendil-works/pi); the schema now lives
+    # at pi.dev and the old raw.githubusercontent URL 404s.
+    "$schema" = "https://pi.dev/schemas/theme.schema.json";
     name = "nix-defaults";
+    appearance = "dark";
     vars = {
       base00 = "#${palette.base00}";
       base01 = "#${palette.base01}";
@@ -41,6 +44,15 @@ with lib; let
       thinkingText = "base04";
 
       selectedBg = "base02";
+      # Scrollbar, search highlight and thinking-max tokens added upstream after this
+      # theme was first written; the built-in dark theme defines all five. Mappings
+      # follow the built-ins' relations: searchMatchBg shares the selectedBg scale
+      # (the palette has no dark yellow), searchMatchText is muted, the scrollbar
+      # ramps track < thumb < text, and thinkingMax is the hottest red past xhigh.
+      scrollbarTrack = "base03";
+      scrollbarThumb = "base04";
+      searchMatchBg = "base02";
+      searchMatchText = "base04";
       userMessageBg = "base01";
       userMessageText = "base05";
       customMessageBg = "base01";
@@ -83,6 +95,7 @@ with lib; let
       thinkingMedium = "base0C";
       thinkingHigh = "base0E";
       thinkingXhigh = "base0F";
+      thinkingMax = "base08";
 
       bashMode = "base08";
     };
@@ -179,7 +192,9 @@ with lib; let
 in
 {
   home.file = {
-    ".pi/agent/themes/custom.json".text = builtins.toJSON theme;
+    # Pi resolves themes by their `name` field, but hot-reload only watches
+    # <themes-dir>/<name>.json, so the filename must match the theme name.
+    ".pi/agent/themes/${theme.name}.json".text = builtins.toJSON theme;
     ".pi/agent/models.json".text = builtins.toJSON {
       providers = {
         local = {
