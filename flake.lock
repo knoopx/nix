@@ -308,11 +308,11 @@
       },
       "locked": {
         "dir": "pkgs/firefox-addons",
-        "lastModified": 1796443352,
-        "narHash": "sha256-9Pxc5NyEwBjXO5BXDcs5V1AFUTEvvin6aBBtkJRrwdU=",
+        "lastModified": 1796529807,
+        "narHash": "sha256-ulVMBAQJjP2NoA54Q1GDulzwll+NbAUl3lKQRnLWytk=",
         "owner": "rycee",
         "repo": "nur-expressions",
-        "rev": "5ef15a29e9ab208a86dfd9256c16304022bf7de9",
+        "rev": "03b44cde4cd8fdccd0615a23c99c81c5d2662256",
         "type": "gitlab"
       },
       "original": {
@@ -421,11 +421,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796442876,
-        "narHash": "sha256-VjVgiw06w0p7noFCoSdJb61D+RtM8mHN+z3WCBzjlGA=",
+        "lastModified": 1796619730,
+        "narHash": "sha256-oTnQZxyHhr3Gi29Qv6jkeM8pAI1H3qezzf3M7te2+pQ=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "40c962e04f1b4b9cc9d3c2cbffd353671569e064",
+        "rev": "b477e688fdb29844e805cc87dd2417875fbdb853",
         "type": "github"
       },
       "original": {
@@ -481,11 +481,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794677347,
-        "narHash": "sha256-OucrqkoTiPn/omdlvqM4XXX78pQ3Mc1v+mYEb0RenJQ=",
+        "lastModified": 1796593464,
+        "narHash": "sha256-tqDDicC+yG8m7mW9x0CG7aJrjYTmgfJnJp2gsiJu3D4=",
         "owner": "knoopx",
         "repo": "mu",
-        "rev": "6932d76c89192de8a554b465831417330f01ab21",
+        "rev": "c7008196543f65bd920039507ee25f402ee127a4",
         "type": "github"
       },
       "original": {
@@ -617,11 +617,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1796090349,
-        "narHash": "sha256-Nk+eBvdls+yiU9jMbA5oNgWcqnMhd3heBx+e1hha4UI=",
-        "rev": "478c8314389ef60a6286b825d8ab363ab62f73bd",
+        "lastModified": 1796122893,
+        "narHash": "sha256-uQzpsz0bX2OFFM/SyUbvl4N3J5nL1sd1f97MCLuWV3M=",
+        "rev": "0239e8531fa85b5e6c75eb4bac462c20a9aae230",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixpkgs/nixpkgs-27.05pre1133810.478c8314389e/nixexprs.tar.zst"
+        "url": "https://releases.nixos.org/nixpkgs/nixpkgs-27.05pre1133931.0239e8531fa8/nixexprs.tar.zst"
       },
       "original": {
         "id": "nixpkgs",
@@ -847,11 +847,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1796460553,
-        "narHash": "sha256-uEZuR874K5HZdk4EsYekg4S1StyXDNoBnJYK3Shr3/w=",
+        "lastModified": 1796606504,
+        "narHash": "sha256-KbzQ5Eronb2fbWZD4/oJo18mfg320F0ahqNkC0vX6qU=",
         "owner": "sonorahq",
         "repo": "sonora",
-        "rev": "b23373c0aa4014e8d449e69830f9925098067516",
+        "rev": "6961ec50a26f3750722ab870c797f8f70c0d6ed4",
         "type": "github"
       },
       "original": {
@@ -1017,11 +1017,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796348933,
-        "narHash": "sha256-rWXK9X4dkE8EJ5+VMwHGCp035wM5oYhDUgHxmcEigo4=",
+        "lastModified": 1796616336,
+        "narHash": "sha256-/0NCfCFvDbjyRKNr3eLcHzo63KWc1z5OfvVr05Ciy28=",
         "owner": "InukaAsith",
         "repo": "TwinDesk",
-        "rev": "366c5ae12c1f9bdb97a5222501fb120a95c4c86d",
+        "rev": "ab4473a5e51ee0c843a9b685e0854ff28e488329",
         "type": "github"
       },
       "original": {

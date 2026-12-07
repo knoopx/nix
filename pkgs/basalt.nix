@@ -6,8 +6,8 @@ let
   src = pkgs.fetchFromGitHub {
     owner = "jesdga95";
     repo = "basalt";
-    rev = "8529ada96fd71836c6a5958c328819d65d02f86f";
-    sha256 = "sha256-kpKsmKDjO53nVWEJ2qFfyDkY0d9WK2wSzEg7OLw5KnE=";
+    rev = "361919eab9421a1b979d9beb1cb95d44289b10d1";
+    sha256 = "sha256-hjhcaghBt10qj4/32Bnqkt0x0EC8b3UQaoXPRZl1OdI=";
   };
 
   python = pkgs.python3;
@@ -54,7 +54,7 @@ let
 
   cmakeFlags = [
     "-DCMAKE_CUDA_ARCHITECTURES=120"
-    "-DBASALT_MODELS=qwen4exp;qwen35;qwen35moe;inkling2"
+    "-DBASALT_MODELS=qwen4exp"
   ];
 in
 # `cuda.backendStdenv`, not `pkgs.gccStdenv`: nvcc is wrapped with the GCC this CUDA
