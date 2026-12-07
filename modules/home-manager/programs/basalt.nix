@@ -44,7 +44,7 @@
     # Only keys that are real engine flags and that every served model takes. An unknown
     # name in this block stops the start for every model, so "parallel" is gone: the engine
     # has no --parallel, and the slot knob is the entry option "max-running", whose default
-    # is already the model's most slots (64), i.e. parallel work with nothing set.
+    # is 1 request at a time: a model serves several only where an entry asks for it.
     basalt.engine = {
       "expert-cache" = "auto"; # blobs in VRAM; auto fills what fits after the weights, the session and the reserve.
       "vram-reserve-mib" = 700; # upstream's default and the figure in its one-GPU-32GB example: VRAM kept free on the main card for graphs, scratch and the head. The floor is 128 on Linux (below it the driver pages GPU memory) and the kernels raise it to at least 320 from four slots up; 512 was neither the default nor a measured need, and every MiB here comes off the expert cache - so set the docs' 700 and let expert-cache auto take the rest.

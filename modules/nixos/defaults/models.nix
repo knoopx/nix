@@ -109,6 +109,65 @@ in
 
   config.defaults.models = [
     {
+      # Qwen's first open Qwen4 (Hugging Face Qwen/Qwen4-35B-A3B, 2026-12-03, Apache-2.0): 35B,
+      # 3B active, on qwen4exp - the architecture the Flash-Next pack runs: 40 layers (30 gated
+      # delta-net, 10 Qwen sparse attention with an indexer), 256 routed experts a layer (top 8)
+      # plus one shared, native context 1048576. Upstream publishes no pack for this one: the file
+      # is a local tools/convert/convert.py run on Qwen's BF16 checkpoint (experts NVFP4, dense
+      # projections Q6_K/Q8_0, n-gram table Q8_0) with RadixArk's DFlash 2 block drafter attached
+      # as its dflash2 section, which the engine drafts with on one card instead of the pack's MTP.
+      # RadixArk's NVFP4 checkpoint converts with the same command and its calibrated expert scales
+      # score closer to BF16, so take it if the pack is ever rebuilt. 46.2 GB on one card: 16.9 GiB
+      # of experts, which a 32 GB card holds all of, and 23.1 GiB of GGUF, mostly the 21.7 GiB
+      # n-gram table the engine reads off the SSD row by row (its default --ple-io direct). The
+      # expert profile for this shape (data/profiles/qwen4exp-40x256.prof) ships with the engine.
+      # Upstream's figures are an RTX 5090, int8 KV, --max-context 262144, one request at a
+      # time: 500 tok/s on a conversation, 1,028 on structured output, 16.4k reading a prompt,
+      # against this card's ~170 and 2.5k on the Flash-Next pack below. Parallel work pays here:
+      # the same card totals 417 / 924 / 1,278 tok/s at 1 / 8 / 32 requests at once, so several
+      # agents share the pack instead of queueing behind one another. A served start runs one
+      # request at a time unless "max-running" asks for more (the engine's default is 1, not
+      # the slot count), so the entry sets it: 8, the middle of the figures above (924 tok/s
+      # at 8 requests), under the engine's 64 cap, and the KV pool admits only as many as
+      # its room backs.
+      id = "Qwen4-35B-A3B";
+      name = "Qwen4-35B-A3B";
+      artifact = "Qwen4-35B-A3B-NVFP4.basalt";
+      family = "qwen4";
+      releaseDate = "2026-12-03";
+      lastUpdated = "2026-12-05"; # the converted file's date
+      contextWindow = 1048576; # the pack's native window: the guide takes max-context up to 1,048,576 with int8 KV, and every slot reaches the whole context. The KV cache grows with it, so the start log's KV pool line says how many slots that width leaves beside one long conversation.
+      maxTokens = 32768;
+      toolCall = true; # <tool_call> calls, read by the Qwen4 dialect (serve/models/qwen4.py)
+      reasoning = true;
+      inputTypes = [ "text" "image" ]; # the pack also reads video, with FFmpeg on the machine
+      outputTypes = [ "text" ];
+      openWeights = true;
+      costInput = 0.0;
+      costOutput = 0.0;
+      costCacheRead = 0.0;
+      costCacheWrite = 0.0;
+      compatSupportsDeveloperRole = true;
+      compatMaxTokensField = "max_tokens";
+      thinkingLevelMap = {
+        off = null;
+        minimal = null;
+        low = "low";
+        medium = "medium"; # the Qwen4 encoder has no medium: it takes high, its default
+        high = null;
+        xhigh = "xhigh";
+        max = null;
+      };
+
+      entry = {
+        gpu = "0"; # one card: the drafter it carries runs with no layer split, and 32 GB holds its experts
+        kv = "int8"; # fp16 (the engine's default) or int8; the guide recommends int8 at this width
+        "max-running" = 8; # a served start runs one request at a time unless this asks for more (the engine's default is 1, not the slot count): 8, the middle of the measured figures above, under the 64 cap; the KV pool admits only as many slots as its room backs.
+        vision = "dynamic"; # the encoder borrows expert-cache slots, so it holds no VRAM between images
+        idle-unload = 300; # 46 GB: the card and the page-locked experts are better free between models
+      };
+    }
+    {
       id = "Qwen3.8-FN-GSQ-RCO-IQ3_S";
       name = "Qwen3.8-FN-GSQ-RCO-IQ3_S";
       artifact = "Qwen3.8-FN-GSQ-RCO-IQ3_S.v2.basalt";
@@ -145,63 +204,9 @@ in
         idle-unload = 300; # the engine process ends; VRAM and its page-locked experts return to the OS
         "prefill" = "auto"; # prompt chunk, auto = the largest the expert cache can lend. Flash-Next only, so it lives here, not in the shared engine block.
         "resident-experts" = true; # the experts the card does not hold, in page-locked RAM. Flash-Next only.
-        # max-running (1..64) stays unset on purpose: above a 32,768 context the elastic KV
-        # already serves several requests at once with no setting, and this key only caps them.
-      };
-    }
-    {
-      # Qwen's first open Qwen4 (Hugging Face Qwen/Qwen4-35B-A3B, 2026-12-03, Apache-2.0): 35B,
-      # 3B active, on qwen4exp - the architecture the Flash-Next pack runs: 40 layers (30 gated
-      # delta-net, 10 Qwen sparse attention with an indexer), 256 routed experts a layer (top 8)
-      # plus one shared, native context 1048576. Upstream publishes no pack for this one: the file
-      # is a local tools/convert/convert.py run on Qwen's BF16 checkpoint (experts NVFP4, dense
-      # projections Q6_K/Q8_0, n-gram table Q8_0) with RadixArk's DFlash 2 block drafter attached
-      # as its dflash2 section, which the engine drafts with on one card instead of the pack's MTP.
-      # RadixArk's NVFP4 checkpoint converts with the same command and its calibrated expert scales
-      # score closer to BF16, so take it if the pack is ever rebuilt. 46.2 GB on one card: 16.9 GiB
-      # of experts, which a 32 GB card holds all of, and 23.1 GiB of GGUF, mostly the 21.7 GiB
-      # n-gram table the engine reads off the SSD row by row (its default --ple-io direct). The
-      # expert profile for this shape (data/profiles/qwen4exp-40x256.prof) ships with the engine.
-      # Upstream's figures are an RTX 5090, int8 KV, --max-context 262144, one request at a
-      # time: 500 tok/s on a conversation, 1,028 on structured output, 16.4k reading a prompt,
-      # against this card's ~170 and 2.5k on the Flash-Next pack above. Parallel work pays here:
-      # the same card totals 417 / 924 / 1,278 tok/s at 1 / 8 / 32 requests at once, so several
-      # agents share the pack instead of queueing behind one another. It needs no setting: the
-      # model makes up to 64 slots from its KV pool, and max-running only caps them.
-      id = "Qwen4-35B-A3B";
-      name = "Qwen4-35B-A3B";
-      artifact = "Qwen4-35B-A3B-NVFP4.basalt";
-      family = "qwen4";
-      releaseDate = "2026-12-03";
-      lastUpdated = "2026-12-05"; # the converted file's date
-      contextWindow = 1048576; # the pack's native window: the guide takes max-context up to 1,048,576 with int8 KV, and every slot reaches the whole context. The KV cache grows with it, so the start log's KV pool line says how many slots that width leaves beside one long conversation.
-      maxTokens = 32768;
-      toolCall = true; # <tool_call> calls, read by the Qwen4 dialect (serve/models/qwen4.py)
-      reasoning = true;
-      inputTypes = [ "text" "image" ]; # the pack also reads video, with FFmpeg on the machine
-      outputTypes = [ "text" ];
-      openWeights = true;
-      costInput = 0.0;
-      costOutput = 0.0;
-      costCacheRead = 0.0;
-      costCacheWrite = 0.0;
-      compatSupportsDeveloperRole = true;
-      compatMaxTokensField = "max_tokens";
-      thinkingLevelMap = {
-        off = null;
-        minimal = null;
-        low = "low";
-        medium = "medium"; # the Qwen4 encoder has no medium: it takes high, its default
-        high = null;
-        xhigh = "xhigh";
-        max = null;
-      };
-
-      entry = {
-        gpu = "0"; # one card: the drafter it carries runs with no layer split, and 32 GB holds its experts
-        kv = "int8"; # fp16 (the engine's default) or int8; the guide recommends int8 at this width
-        vision = "dynamic"; # the encoder borrows expert-cache slots, so it holds no VRAM between images
-        idle-unload = 300; # 46 GB: the card and the page-locked experts are better free between models
+        # max-running (1..64) stays unset on purpose: a served start runs one request at a
+        # time unless the key asks for more (the engine's default is 1, not the slot count),
+        # so this entry serves one at a time; set it to share the card with other requests.
       };
     }
   ];
