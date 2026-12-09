@@ -18,6 +18,10 @@
       settings = {
         PermitRootLogin = "no";
         PasswordAuthentication = false;
+        # Forward the caller's colour-capability hints so remote TUI apps (pi in
+        # particular) keep truecolor instead of falling back to 256-colour
+        # quantisation; without AcceptEnv sshd silently drops SendEnv.
+        AcceptEnv = [ "COLORTERM" "KITTY_WINDOW_ID" ];
       };
     };
 
